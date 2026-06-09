@@ -21,6 +21,7 @@ CREATE TABLE ETFS (
 
     CONSTRAINT VALID_EXPENSE_RATIO CHECK (expense_ratio > 0 AND expense_ratio < 1),
     CONSTRAINT POSITIVE_NO_OF_HOLDINGS CHECK (number_of_holdings > 0),
+    CONSTRAINT POSITIVE_NAV CHECK (net_asset_value > 0),
     CONSTRAINT POSITIVE_AUM CHECK (assets_under_management > 0),
     CONSTRAINT ETFS_PK PRIMARY KEY(id)
 );
