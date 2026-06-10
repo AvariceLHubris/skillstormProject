@@ -3,7 +3,11 @@ package com.skillstorm.etf_project.models;
 import java.math.BigInteger;
 import java.time.LocalDate;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import com.skillstorm.etf_project.models.domain.AssetClass;
+import com.skillstorm.etf_project.dtos.ETFDto;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -29,8 +33,9 @@ public class ETF {
     private String ticker;
     @Column(name = "expense_ratio")
     private float expenseRatio;
-
-    @Column(name = "asset_class")
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "asset_class", columnDefinition = "asset_class_e")
     private AssetClass assetClass;
     @Column(name = "net_asset_value")
     private float netAssetValue;
@@ -57,76 +62,84 @@ public class ETF {
         this.inception_date = inception_date;
     }
 
-	public int getId() {
-		return id;
-	}
+    public int getId() {
+        return id;
+    }
 
     // TODO: Remove this method.
-	public void setId(int id) {
-		this.id = id;
-	}
+    public void setId(int id) {
+        this.id = id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public String getTicker() {
-		return ticker;
-	}
+    public String getTicker() {
+        return ticker;
+    }
 
-	public void setTicker(String ticker) {
-		this.ticker = ticker;
-	}
+    public void setTicker(String ticker) {
+        this.ticker = ticker;
+    }
 
-	public float getExpenseRatio() {
-		return expenseRatio;
-	}
+    public float getExpenseRatio() {
+        return expenseRatio;
+    }
 
-	public void setExpenseRatio(float expenseRatio) {
-		this.expenseRatio = expenseRatio;
-	}
+    public void setExpenseRatio(float expenseRatio) {
+        this.expenseRatio = expenseRatio;
+    }
 
-	public AssetClass getAssetClass() {
-		return assetClass;
-	}
+    public AssetClass getAssetClass() {
+        return assetClass;
+    }
 
-	public void setAssetClass(AssetClass assetClass) {
-		this.assetClass = assetClass;
-	}
+    public void setAssetClass(AssetClass assetClass) {
+        this.assetClass = assetClass;
+    }
 
-	public float getNetAssetValue() {
-		return netAssetValue;
-	}
+    public float getNetAssetValue() {
+        return netAssetValue;
+    }
 
-	public void setNetAssetValue(float netAssetValue) {
-		this.netAssetValue = netAssetValue;
-	}
+    public void setNetAssetValue(float netAssetValue) {
+        this.netAssetValue = netAssetValue;
+    }
 
-	public BigInteger getAssetsUnderManagement() {
-		return assetsUnderManagement;
-	}
+    public BigInteger getAssetsUnderManagement() {
+        return assetsUnderManagement;
+    }
 
-	public void setAssetsUnderManagement(BigInteger assetsUnderManagement) {
-		this.assetsUnderManagement = assetsUnderManagement;
-	}
+    public void setAssetsUnderManagement(BigInteger assetsUnderManagement) {
+        this.assetsUnderManagement = assetsUnderManagement;
+    }
 
-	public int getNumberOfHoldings() {
-		return numberOfHoldings;
-	}
+    public int getNumberOfHoldings() {
+        return numberOfHoldings;
+    }
 
-	public void setNumberOfHoldings(int numberOfHoldings) {
-		this.numberOfHoldings = numberOfHoldings;
-	}
+    public void setNumberOfHoldings(int numberOfHoldings) {
+        this.numberOfHoldings = numberOfHoldings;
+    }
 
-	public LocalDate getInception_date() {
-		return inception_date;
-	}
+    public LocalDate getInception_date() {
+        return inception_date;
+    }
 
-	public void setInception_date(LocalDate inception_date) {
-		this.inception_date = inception_date;
-	}
+    public void setInception_date(LocalDate inception_date) {
+        this.inception_date = inception_date;
+    }
+
+    // Shorthand, because Rust is better.
+    public static ETF from(ETFDto dto) {
+        // NOTE: We never allow the creation of a DTO with a given ID.
+        return new ETF(0, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
+                dto.assetsUnderManagement(),
+                dto.numberOfHoldings(), dto.inception_date());
+    }
 }

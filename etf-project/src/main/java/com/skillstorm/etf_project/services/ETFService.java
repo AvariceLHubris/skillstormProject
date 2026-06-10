@@ -1,8 +1,10 @@
 package com.skillstorm.etf_project.services;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.skillstorm.etf_project.models.ETF;
+import com.skillstorm.etf_project.dtos.ETFDto;
 import com.skillstorm.etf_project.repositories.ETFRepository;
 
 /**
@@ -16,9 +18,12 @@ public class ETFService {
     public ETFService(ETFRepository repo) {
         this.repo = repo;
     }
-    
 
     public Iterable<ETF> getAll() {
         return repo.findAll();
+    }
+
+    public ResponseEntity<ETF> createOne(ETFDto dto) {
+        return ResponseEntity.status(201).body(this.repo.save(ETF.from(dto)));
     }
 }

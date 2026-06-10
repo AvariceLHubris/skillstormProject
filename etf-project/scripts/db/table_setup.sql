@@ -1,11 +1,11 @@
 -- Setup table and types.
 
 CREATE TYPE ASSET_CLASS_E AS ENUM (
-    'Equity',
-    'Fixed Income',
-    'Commodity',
-    'Real Estate',
-    'Multi-Asset'
+    'EQUITY',
+    'FIXED_INCOME',
+    'COMMODITY',
+    'REAL_ESTATE',
+    'MULTI_ASSET'
 );
 
 CREATE TABLE ETFS (

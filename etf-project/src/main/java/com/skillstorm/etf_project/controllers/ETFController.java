@@ -1,11 +1,16 @@
 package com.skillstorm.etf_project.controllers;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.skillstorm.etf_project.models.ETF;
 import com.skillstorm.etf_project.services.ETFService;
+import com.skillstorm.etf_project.dtos.ETFDto;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * ETFController
@@ -24,4 +29,10 @@ public class ETFController {
     public Iterable<ETF> getAll() {
         return service.getAll();
     }
+
+    @PostMapping
+    public ResponseEntity<ETF> createOne(@RequestBody ETFDto new_etf) {
+        return service.createOne(new_etf);
+    }
+        
 }
