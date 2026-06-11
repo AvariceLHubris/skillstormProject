@@ -1,4 +1,6 @@
--- Setup table and types.
+-- Setup table, types, and plugins.
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 CREATE TYPE ASSET_CLASS_E AS ENUM (
     'EQUITY',

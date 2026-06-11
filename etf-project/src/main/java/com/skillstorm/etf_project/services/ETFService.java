@@ -14,6 +14,8 @@ import com.skillstorm.etf_project.models.domain.AssetClass;
 import com.skillstorm.etf_project.dtos.ETFDto;
 import com.skillstorm.etf_project.repositories.ETFRepository;
 
+import jakarta.persistence.Query;
+
 /**
  * ETFService
  */
@@ -72,6 +74,16 @@ public class ETFService {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(filtered_result);
+    }
+
+    public ResponseEntity<Iterable<ETF>> getAllByNameFuzzy(String name) {
+        List<ETF> result = repo.findByNameFuzzy(name);
+
+        if (result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(result);
     }
 
     public ResponseEntity<ETF> createOne(ETFDto dto) {

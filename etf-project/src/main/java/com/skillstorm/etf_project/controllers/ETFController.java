@@ -36,18 +36,26 @@ public class ETFController {
     }
 
     // TODO: AssetClass conversion from case sensitive string.
+    // TODO: Add non-fuzzy name search.
     @GetMapping
-    public ResponseEntity<Iterable<ETF>> get(@RequestParam(required = false) String ticker,
-            @RequestParam(required = false) Integer id, @RequestParam(required = false) AssetClass assetClass) {
+    public ResponseEntity<Iterable<ETF>> get(
+            @RequestParam(required = false) String ticker,
+            @RequestParam(required = false) Integer id,
+            @RequestParam(required = false) AssetClass assetClass,
+            @RequestParam(required = false) String name) {
         // ID is the most specific, so in a conflict we fetch with that.
         if (id != null) {
             return service.getById(id);
         }
+        // Ticker is considered more specific than name, even on a partial match.
         if (ticker != null && assetClass != null) {
             return service.getAllByTickerStartingWithAssetClass(ticker, assetClass);
         }
         if (ticker != null) {
             return service.getAllByTickerStarting(ticker);
+        }
+        if (name != null) {
+            return service.getAllByNameFuzzy(name);
         }
         if (assetClass != null) {
             return service.getAllByAssetClass(assetClass);
