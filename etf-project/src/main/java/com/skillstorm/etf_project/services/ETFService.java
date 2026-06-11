@@ -32,13 +32,13 @@ public class ETFService {
         return ResponseEntity.ok(repo.findAll());
     }
 
-    public ResponseEntity<Iterable<ETF>> getById(int id) {
+    public ResponseEntity<ETF> getById(int id) {
         Optional<ETF> result = repo.findById(id);
 
         if (result.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(List.of(result.get()));
+        return ResponseEntity.ok(result.get());
     }
 
     public ResponseEntity<Iterable<ETF>> getAllByAssetClass(AssetClass assetClass) {

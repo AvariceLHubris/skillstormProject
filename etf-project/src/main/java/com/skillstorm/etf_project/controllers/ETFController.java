@@ -40,13 +40,8 @@ public class ETFController {
     @GetMapping
     public ResponseEntity<Iterable<ETF>> get(
             @RequestParam(required = false) String ticker,
-            @RequestParam(required = false) Integer id,
             @RequestParam(required = false) AssetClass assetClass,
             @RequestParam(required = false) String name) {
-        // ID is the most specific, so in a conflict we fetch with that.
-        if (id != null) {
-            return service.getById(id);
-        }
         // Ticker is considered more specific than name, even on a partial match.
         if (ticker != null && assetClass != null) {
             return service.getAllByTickerStartingWithAssetClass(ticker, assetClass);
@@ -61,6 +56,11 @@ public class ETFController {
             return service.getAllByAssetClass(assetClass);
         }
         return service.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ETF> getById(@PathVariable("id") int id) {
+        return service.getById(id);
     }
 
     @PostMapping
