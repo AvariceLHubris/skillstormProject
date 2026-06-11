@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.skillstorm.etf_project.models.ETF;
+import com.skillstorm.etf_project.models.domain.AssetClass;
 import com.skillstorm.etf_project.services.ETFService;
 
 import jakarta.websocket.server.PathParam;
@@ -31,15 +32,20 @@ public class ETFController {
         this.service = service;
     }
 
+    // TODO: AssetClass conversion from case sensitive string.
     @GetMapping
     public ResponseEntity<Iterable<ETF>> get(@RequestParam(required = false) String ticker,
-            @RequestParam(required = false) Integer id) {
+            @RequestParam(required = false) Integer id, @RequestParam(required = false) AssetClass assetClass) {
         // ID is the most specific, so in a conflict we fetch with that.
         if (id != null) {
             return service.getById(id);
         }
         if (ticker != null) {
             return service.getAllByTickerStarting(ticker);
+        }
+        // TODO: ADD TICKER + ASSETCLASS
+        if (assetClass != null) {
+            return service.getAllByAssetClass(assetClass);
         }
         return service.getAll();
     }

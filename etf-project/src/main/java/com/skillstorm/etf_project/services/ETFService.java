@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.skillstorm.etf_project.models.ETF;
+import com.skillstorm.etf_project.models.domain.AssetClass;
 import com.skillstorm.etf_project.dtos.ETFDto;
 import com.skillstorm.etf_project.repositories.ETFRepository;
 
@@ -34,6 +35,16 @@ public class ETFService {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(List.of(result.get()));
+    }
+
+    public ResponseEntity<Iterable<ETF>> getAllByAssetClass(AssetClass assetClass) {
+        List<ETF> result = repo.findByAssetClass(assetClass);
+
+        if (result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(result);
     }
 
     public ResponseEntity<Iterable<ETF>> getAllByTickerStarting(String ticker) {
