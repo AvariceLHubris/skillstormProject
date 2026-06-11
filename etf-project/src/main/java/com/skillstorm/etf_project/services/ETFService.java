@@ -2,6 +2,8 @@ package com.skillstorm.etf_project.services;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
@@ -55,6 +57,21 @@ public class ETFService {
         }
 
         return ResponseEntity.ok(result);
+    }
+
+    public ResponseEntity<Iterable<ETF>> getAllByTickerStartingWithAssetClass(String ticker, AssetClass assetClass) {
+        ResponseEntity<Iterable<ETF>> result = getAllByTickerStarting(ticker);
+
+        List<ETF> filtered_result = StreamSupport.stream(result.getBody().spliterator(), false)
+                .filter(etf -> etf
+                        .getAssetClass()
+                        .equals(assetClass))
+                .collect(Collectors.toList());
+
+        if (filtered_result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(filtered_result);
     }
 
     public ResponseEntity<ETF> createOne(ETFDto dto) {

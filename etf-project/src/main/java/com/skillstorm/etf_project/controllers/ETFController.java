@@ -1,6 +1,9 @@
 package com.skillstorm.etf_project.controllers;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -40,10 +43,12 @@ public class ETFController {
         if (id != null) {
             return service.getById(id);
         }
+        if (ticker != null && assetClass != null) {
+            return service.getAllByTickerStartingWithAssetClass(ticker, assetClass);
+        }
         if (ticker != null) {
             return service.getAllByTickerStarting(ticker);
         }
-        // TODO: ADD TICKER + ASSETCLASS
         if (assetClass != null) {
             return service.getAllByAssetClass(assetClass);
         }
