@@ -1,5 +1,7 @@
 package com.skillstorm.etf_project.controllers;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +19,6 @@ import com.skillstorm.etf_project.dtos.ETFDto;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
 /**
  * ETFController
  */
@@ -26,13 +27,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class ETFController {
     private final ETFService service;
 
-	public ETFController(ETFService service) {
-		this.service = service;
-	}
-
+    public ETFController(ETFService service) {
+        this.service = service;
+    }
 
     @GetMapping
-    public Iterable<ETF> getAll() {
+    public ResponseEntity<Iterable<ETF>> getAll(@RequestParam(required = false) String ticker) {
+        if (ticker != null) {
+        return service.getAllByTickerStarting(ticker);
+        }
         return service.getAll();
     }
 
@@ -45,5 +48,5 @@ public class ETFController {
     public ResponseEntity<ETF> deleteOneByID(@PathVariable("id") int id) {
         return service.deleteOneById(id);
     }
-        
+
 }
