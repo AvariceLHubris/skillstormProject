@@ -32,9 +32,14 @@ public class ETFController {
     }
 
     @GetMapping
-    public ResponseEntity<Iterable<ETF>> getAll(@RequestParam(required = false) String ticker) {
+    public ResponseEntity<Iterable<ETF>> get(@RequestParam(required = false) String ticker,
+            @RequestParam(required = false) Integer id) {
+        // ID is the most specific, so in a conflict we fetch with that.
+        if (id != null) {
+            return service.getById(id);
+        }
         if (ticker != null) {
-        return service.getAllByTickerStarting(ticker);
+            return service.getAllByTickerStarting(ticker);
         }
         return service.getAll();
     }

@@ -1,7 +1,9 @@
 package com.skillstorm.etf_project.services;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +25,15 @@ public class ETFService {
 
     public ResponseEntity<Iterable<ETF>> getAll() {
         return ResponseEntity.ok(repo.findAll());
+    }
+
+    public ResponseEntity<Iterable<ETF>> getById(int id) {
+        Optional<ETF> result = repo.findById(id);
+
+        if (result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(List.of(result.get()));
     }
 
     public ResponseEntity<Iterable<ETF>> getAllByTickerStarting(String ticker) {
