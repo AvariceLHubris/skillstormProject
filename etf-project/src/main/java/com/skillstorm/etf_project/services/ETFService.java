@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +12,6 @@ import com.skillstorm.etf_project.models.ETF;
 import com.skillstorm.etf_project.models.domain.AssetClass;
 import com.skillstorm.etf_project.dtos.ETFDto;
 import com.skillstorm.etf_project.repositories.ETFRepository;
-
-import jakarta.persistence.Query;
 
 /**
  * ETFService
