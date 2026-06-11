@@ -1,12 +1,18 @@
 package com.skillstorm.etf_project.controllers;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.skillstorm.etf_project.models.ETF;
 import com.skillstorm.etf_project.services.ETFService;
+
+import jakarta.websocket.server.PathParam;
+
 import com.skillstorm.etf_project.dtos.ETFDto;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,6 +39,11 @@ public class ETFController {
     @PostMapping
     public ResponseEntity<ETF> createOne(@RequestBody ETFDto new_etf) {
         return service.createOne(new_etf);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ETF> deleteOneByID(@PathVariable("id") int id) {
+        return service.deleteOneById(id);
     }
         
 }

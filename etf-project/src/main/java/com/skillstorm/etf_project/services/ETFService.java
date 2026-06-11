@@ -26,4 +26,9 @@ public class ETFService {
     public ResponseEntity<ETF> createOne(ETFDto dto) {
         return ResponseEntity.status(201).body(this.repo.save(ETF.from(dto)));
     }
+
+    public ResponseEntity<ETF> deleteOneById(int id) {
+        this.repo.deleteById(id);
+        return ResponseEntity.ok().build();
+    }
 }
