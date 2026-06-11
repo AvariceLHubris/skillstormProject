@@ -44,5 +44,5 @@ psql -h "${DB_HOST}" -U "${DB_USER}" -p "${DB_PORT}" -d "${DB_NAME}"  --file ./s
 echo Done.
 
 echo Use this command to connect:
-echo \"psql -h "${DB_HOST}" -U "${DB_USER}" -p "${DB_PORT}" -d "${DB_NAME}"\"
+echo psql -h "${DB_HOST}" -U "${DB_USER}" -p "${DB_PORT}" -d "${DB_NAME}"
 >&2 echo "Postgres is running on ${DB_PORT}."
