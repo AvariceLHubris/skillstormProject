@@ -7,14 +7,17 @@ spring:
       enabled: always
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/etf_project
-    username: postgres
-    password: password
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   
   # valid values are: none, validate, update, create, create-drop
   jpa:
     hibernate:
       ddl-auto: none
+    
+  config:
+    import: optional:file:.env[.properties]
 
 server:
   port: 8080
