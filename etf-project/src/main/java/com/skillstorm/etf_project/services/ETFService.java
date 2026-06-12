@@ -91,7 +91,13 @@ public class ETFService {
     }
 
     public ResponseEntity<ETF> deleteOneById(int id) {
+        // 404 when not found.
+        if (this.repo.findById(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // Deletion and success when id exists.
         this.repo.deleteById(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }

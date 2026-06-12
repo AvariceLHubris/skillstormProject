@@ -28,6 +28,7 @@ public class ETFController {
         this.service = service;
     }
 
+    // TODO: ADD VALIDATION.
     // TODO: AssetClass conversion from case sensitive string.
     // TODO: Add non-fuzzy name search.
     @GetMapping
@@ -64,7 +65,7 @@ public class ETFController {
 
     // TODO: ADD BATCH DELETION
     @DeleteMapping("/{id}")
-    public ResponseEntity<ETF> deleteOneByID(@PathVariable("id") int id) {
+    public ResponseEntity<ETF> deleteOne(@PathVariable("id") int id) {
         return service.deleteOneById(id);
     }
 }
