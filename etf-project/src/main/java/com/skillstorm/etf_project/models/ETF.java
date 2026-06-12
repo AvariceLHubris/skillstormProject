@@ -26,31 +26,31 @@ import jakarta.persistence.Table;
 public class ETF {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
     @Column(name = "name")
     private String name;
     @Column(name = "ticker")
     private String ticker;
     @Column(name = "expense_ratio")
-    private float expenseRatio;
+    private Float expenseRatio;
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "asset_class", columnDefinition = "asset_class_e")
     private AssetClass assetClass;
     @Column(name = "net_asset_value")
-    private float netAssetValue;
+    private Float netAssetValue;
     @Column(name = "assets_under_management")
     private BigInteger assetsUnderManagement;
     @Column(name = "number_of_holdings")
-    private int numberOfHoldings;
+    private Integer numberOfHoldings;
     @Column(name = "inception_date")
     private LocalDate inception_date;
 
     public ETF() {
     }
 
-    public ETF(int id, String name, String ticker, float expenseRatio, AssetClass assetClass, float netAssetValue,
-            BigInteger assetsUnderManagement, int numberOfHoldings, LocalDate inception_date) {
+    public ETF(Integer id, String name, String ticker, Float expenseRatio, AssetClass assetClass, Float netAssetValue,
+            BigInteger assetsUnderManagement, Integer numberOfHoldings, LocalDate inception_date) {
         this.id = id;
         this.name = name;
         this.ticker = ticker;
@@ -67,7 +67,7 @@ public class ETF {
     }
 
     // TODO: Remove this method.
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

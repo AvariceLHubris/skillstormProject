@@ -1,6 +1,7 @@
 package com.skillstorm.etf_project.repositories;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.repository.CrudRepository;
@@ -14,8 +15,7 @@ import com.skillstorm.etf_project.models.domain.AssetClass;
  */
 @Repository
 public interface ETFRepository extends CrudRepository<ETF, Integer> {
-    List<ETF> findByTicker(String ticker);
-
+    Optional<ETF> findByTicker(String ticker);
     List<ETF> findByTickerStartingWith(String ticker);
 
     List<ETF> findByAssetClass(AssetClass assetClass);

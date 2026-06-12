@@ -90,7 +90,7 @@ public class ETFService {
         return ResponseEntity.status(409).build();
     }
 
-    public ResponseEntity<ETF> deleteOneById(int id) {
+    public ResponseEntity<Void> deleteOneById(int id) {
         // 404 when not found.
         if (this.repo.findById(id).isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -98,6 +98,18 @@ public class ETFService {
 
         // Deletion and success when id exists.
         this.repo.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    public ResponseEntity<Void> deleteOneByTicker(String ticker) {
+        // 404 when not found.
+        Optional<ETF> existing = this.repo.findByTicker(ticker);
+        if (existing.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // Deletion and success when id exists.
+        this.repo.delete(existing.get());
         return ResponseEntity.noContent().build();
     }
 }

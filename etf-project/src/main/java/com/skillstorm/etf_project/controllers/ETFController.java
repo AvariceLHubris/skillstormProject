@@ -65,7 +65,12 @@ public class ETFController {
 
     // TODO: ADD BATCH DELETION
     @DeleteMapping("/{id}")
-    public ResponseEntity<ETF> deleteOne(@PathVariable("id") int id) {
+    public ResponseEntity<Void> deleteOne(@PathVariable("id") int id) {
         return service.deleteOneById(id);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteOneByTicker(@RequestParam("ticker") String ticker) {
+        return service.deleteOneByTicker(ticker);
     }
 }
