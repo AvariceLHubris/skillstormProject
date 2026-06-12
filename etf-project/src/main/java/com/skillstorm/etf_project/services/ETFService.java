@@ -87,7 +87,7 @@ public class ETFService {
         if (this.repo.findByTicker(dto.ticker()).isEmpty()) {
             return ResponseEntity.status(201).body(this.repo.save(ETF.from(dto)));
         }
-        return ResponseEntity.status(400).build();
+        return ResponseEntity.status(409).build();
     }
 
     public ResponseEntity<ETF> deleteOneById(int id) {
