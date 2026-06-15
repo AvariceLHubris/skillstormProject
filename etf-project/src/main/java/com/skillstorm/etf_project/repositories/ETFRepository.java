@@ -16,6 +16,7 @@ import com.skillstorm.etf_project.models.domain.AssetClass;
 @Repository
 public interface ETFRepository extends CrudRepository<ETF, Integer> {
     Optional<ETF> findByTicker(String ticker);
+
     List<ETF> findByTickerStartingWith(String ticker);
 
     List<ETF> findByAssetClass(AssetClass assetClass);

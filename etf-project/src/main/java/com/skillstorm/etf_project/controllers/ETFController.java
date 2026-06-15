@@ -15,6 +15,7 @@ import com.skillstorm.etf_project.services.ETFService;
 import com.skillstorm.etf_project.dtos.ETFDto;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 
 /**
  * ETFController
@@ -61,6 +62,11 @@ public class ETFController {
     @PostMapping
     public ResponseEntity<ETF> createOne(@RequestBody ETFDto new_etf) {
         return service.createOne(new_etf);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> putMethodName(@PathVariable("id") int id, @RequestBody ETFDto updated_etf) {
+        return service.updateOne(id, updated_etf);
     }
 
     // TODO: ADD BATCH DELETION

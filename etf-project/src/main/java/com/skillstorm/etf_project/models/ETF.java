@@ -136,9 +136,14 @@ public class ETF {
     }
 
     // Shorthand, because Rust is better.
-    public static ETF from(ETFDto dto) {
-        // NOTE: We never allow the creation of a DTO with a given ID.
+    public static ETF from_without_id(ETFDto dto) {
         return new ETF(0, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
+                dto.assetsUnderManagement(),
+                dto.numberOfHoldings(), dto.inception_date());
+    }
+
+    public static ETF from_with_id(Integer id, ETFDto dto) {
+        return new ETF(id, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
                 dto.assetsUnderManagement(),
                 dto.numberOfHoldings(), dto.inception_date());
     }

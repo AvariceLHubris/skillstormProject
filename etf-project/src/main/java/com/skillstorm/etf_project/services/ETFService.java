@@ -85,7 +85,15 @@ public class ETFService {
 
     public ResponseEntity<ETF> createOne(ETFDto dto) {
         if (this.repo.findByTicker(dto.ticker()).isEmpty()) {
-            return ResponseEntity.status(201).body(this.repo.save(ETF.from(dto)));
+            return ResponseEntity.status(201).body(this.repo.save(ETF.from_without_id(dto)));
+        }
+        return ResponseEntity.status(409).build();
+    }
+
+    public ResponseEntity<Void> updateOne(Integer id, ETFDto dto) {
+        if (this.repo.existsById(id)) {
+            this.repo.save(ETF.from_with_id(id, dto));
+            return ResponseEntity.status(204).build();
         }
         return ResponseEntity.status(409).build();
     }
