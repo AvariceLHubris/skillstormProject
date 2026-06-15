@@ -38,6 +38,15 @@ public class ETFService {
         return ResponseEntity.ok(result.get());
     }
 
+    public ResponseEntity<ETF> getByTicker(String ticker) {
+        Optional<ETF> result = repo.findByTicker(ticker);
+
+        if (result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(result.get());
+    }
+
     public ResponseEntity<Iterable<ETF>> getAllByAssetClass(AssetClass assetClass) {
         List<ETF> result = repo.findByAssetClass(assetClass);
 

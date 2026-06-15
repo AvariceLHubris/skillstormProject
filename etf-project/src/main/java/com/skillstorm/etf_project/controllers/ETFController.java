@@ -34,15 +34,15 @@ public class ETFController {
     // TODO: Add non-fuzzy name search.
     @GetMapping
     public ResponseEntity<Iterable<ETF>> get(
-            @RequestParam(required = false) String ticker,
+            @RequestParam(required = false) String tickerStartsWith,
             @RequestParam(required = false) AssetClass assetClass,
             @RequestParam(required = false) String name) {
         // Ticker is considered more specific than name, even on a partial match.
-        if (ticker != null && assetClass != null) {
-            return service.getAllByTickerStartingWithAssetClass(ticker, assetClass);
+        if (tickerStartsWith != null && assetClass != null) {
+            return service.getAllByTickerStartingWithAssetClass(tickerStartsWith, assetClass);
         }
-        if (ticker != null) {
-            return service.getAllByTickerStarting(ticker);
+        if (tickerStartsWith != null) {
+            return service.getAllByTickerStarting(tickerStartsWith);
         }
         if (name != null) {
             return service.getAllByNameFuzzy(name);
@@ -51,6 +51,11 @@ public class ETFController {
             return service.getAllByAssetClass(assetClass);
         }
         return service.getAll();
+    }
+
+    @GetMapping(params = "ticker")
+    public ResponseEntity<ETF> getByTicker(@RequestParam String ticker) {
+        return service.getByTicker(ticker);
     }
 
     @GetMapping("/{id}")
