@@ -72,7 +72,7 @@ public class ETFController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> putMethodName(@PathVariable("id") @Min(1) int id, @RequestBody @Valid ETFDto updated_etf) {
+    public ResponseEntity<Void> updateOneById(@PathVariable("id") @Min(1) int id, @RequestBody @Valid ETFDto updated_etf) {
         return service.updateOne(id, updated_etf);
     }
 
