@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.hibernate.validator.constraints.Length;
 
 import com.skillstorm.etf_project.models.domain.AssetClass;
 import com.skillstorm.etf_project.dtos.ETFDto;
@@ -17,6 +18,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 /**
  * ETF
@@ -25,24 +30,41 @@ import jakarta.persistence.Table;
 @Table(name = "ETFS")
 public class ETF {
     @Id
+    @Positive
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @Length(min = 2, max = 25)
     @Column(name = "name")
     private String name;
+
+    @Length(min = 1, max = 6)
     @Column(name = "ticker")
     private String ticker;
+
+    @PositiveOrZero
+    @DecimalMax("1.0")
     @Column(name = "expense_ratio")
     private Float expenseRatio;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "asset_class", columnDefinition = "asset_class_e")
     private AssetClass assetClass;
+
+    @PositiveOrZero
     @Column(name = "net_asset_value")
     private Float netAssetValue;
+
+    @PositiveOrZero
     @Column(name = "assets_under_management")
     private BigInteger assetsUnderManagement;
+
+    @PositiveOrZero
     @Column(name = "number_of_holdings")
     private Integer numberOfHoldings;
+
+    @PastOrPresent
     @Column(name = "inception_date")
     private LocalDate inception_date;
 
