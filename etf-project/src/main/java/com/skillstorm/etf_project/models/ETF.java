@@ -137,7 +137,7 @@ public class ETF {
 
     // Shorthand, because Rust is better.
     public static ETF from_without_id(ETFDto dto) {
-        return new ETF(0, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
+        return new ETF(null, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
                 dto.assetsUnderManagement(),
                 dto.numberOfHoldings(), dto.inception_date());
     }
