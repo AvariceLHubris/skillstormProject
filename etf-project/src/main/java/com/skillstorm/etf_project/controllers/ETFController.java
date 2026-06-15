@@ -35,9 +35,9 @@ public class ETFController {
 
     @GetMapping
     public ResponseEntity<Iterable<ETF>> get(
-            @RequestParam(required = false) String tickerStartsWith,
+            @RequestParam(required = false) @Length(min = 1, max = 6) String tickerStartsWith,
             @RequestParam(required = false) AssetClass assetClass,
-            @RequestParam(required = false) String name) {
+            @RequestParam(required = false) @Length(min = 2, max = 25) String name) {
         // Ticker is considered more specific than name, even on a partial match.
         if (tickerStartsWith != null && assetClass != null) {
             return service.getAllByTickerStartingWithAssetClass(tickerStartsWith, assetClass);
@@ -55,7 +55,7 @@ public class ETFController {
     }
 
     @GetMapping(params = "ticker")
-    public ResponseEntity<ETF> getByTicker(@Length(min = 1, max = 6) @RequestParam String ticker) {
+    public ResponseEntity<ETF> getByTicker(@RequestParam @Length(min = 1, max = 6) String ticker) {
         return service.getByTicker(ticker);
     }
 
@@ -71,7 +71,8 @@ public class ETFController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateOneById(@PathVariable("id") @Min(1) int id, @RequestBody @Valid ETFDto updated_etf) {
+    public ResponseEntity<Void> updateOneById(@PathVariable("id") @Min(1) int id,
+            @RequestBody @Valid ETFDto updated_etf) {
         return service.updateOne(id, updated_etf);
     }
 
