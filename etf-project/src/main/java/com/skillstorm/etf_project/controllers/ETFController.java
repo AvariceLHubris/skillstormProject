@@ -15,6 +15,7 @@ import com.skillstorm.etf_project.services.ETFService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
 
 import com.skillstorm.etf_project.dtos.ETFDto;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -55,7 +56,7 @@ public class ETFController {
     }
 
     @GetMapping(params = "ticker")
-    public ResponseEntity<ETF> getByTicker(@RequestParam @Length(min = 1, max = 6) String ticker) {
+    public ResponseEntity<ETF> getByTicker(@RequestParam @Length(min = 1, max = 6) @Pattern(regexp = "[A-Z]*") String ticker) {
         return service.getByTicker(ticker);
     }
 
@@ -83,7 +84,7 @@ public class ETFController {
     }
 
     @DeleteMapping
-    public ResponseEntity<Void> deleteOneByTicker(@RequestParam("ticker") String ticker) {
+    public ResponseEntity<Void> deleteOneByTicker(@RequestParam("ticker") @Length(min = 1, max = 6) String ticker) {
         return service.deleteOneByTicker(ticker);
     }
 }
