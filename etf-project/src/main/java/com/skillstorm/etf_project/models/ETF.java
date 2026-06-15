@@ -75,7 +75,7 @@ public class ETF {
             BigInteger assetsUnderManagement, Integer numberOfHoldings, LocalDate inception_date) {
         this.id = id;
         this.name = name;
-        this.ticker = ticker;
+        this.ticker = ticker.toUpperCase();
         this.expenseRatio = expenseRatio;
         this.assetClass = assetClass;
         this.netAssetValue = netAssetValue;
@@ -106,7 +106,7 @@ public class ETF {
     }
 
     public void setTicker(String ticker) {
-        this.ticker = ticker;
+        this.ticker = ticker.toUpperCase();
     }
 
     public float getExpenseRatio() {
