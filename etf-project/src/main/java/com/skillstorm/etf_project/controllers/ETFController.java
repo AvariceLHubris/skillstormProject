@@ -77,14 +77,13 @@ public class ETFController {
             @RequestBody @Valid ETF updated_etf) {
         return service.updateOne(id, updated_etf);
     }
-    // TODO: Update by ticker
-    //
-    // @PutMapping
-    // public ResponseEntity<Void> updateOneByTicker(@RequestParam @Length(min = 1,
-    // max = 6) @Pattern(regexp = "[A-Z]*") String ticker, @RequestBody @Valid
-    // ETFDto updated_etf) {
-    // return service.updateOneByTicker(ticker, updated_etf);
-    // }
+
+    @PutMapping
+    public ResponseEntity<Void> updateOneByTicker(
+            @RequestParam @Length(min = 1, max = 6) @Pattern(regexp = "[A-Z]*") String ticker,
+            @RequestBody @Valid ETF updated_etf) {
+        return service.updateOneByTicker(ticker, updated_etf);
+    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOne(@PathVariable("id") int id) {

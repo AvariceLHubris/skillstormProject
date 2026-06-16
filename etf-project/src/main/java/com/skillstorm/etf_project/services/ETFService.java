@@ -105,7 +105,17 @@ public class ETFService {
             this.repo.save(etf);
             return ResponseEntity.status(204).build();
         }
-        return ResponseEntity.status(409).build();
+        return ResponseEntity.status(404).build();
+    }
+
+    public ResponseEntity<Void> updateOneByTicker(String ticker, ETF etf) {
+        Optional<ETF> result = this.repo.findByTicker(ticker);
+        if (this.repo.findByTicker(ticker).isPresent()) {
+            etf.setId(result.get().getId());
+            this.repo.save(etf);
+            return ResponseEntity.status(204).build();
+        }
+        return ResponseEntity.status(404).build();
     }
 
     public ResponseEntity<Void> deleteOneById(int id) {
