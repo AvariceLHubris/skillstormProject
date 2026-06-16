@@ -56,7 +56,8 @@ public class ETFController {
     }
 
     @GetMapping(params = "ticker")
-    public ResponseEntity<ETF> getByTicker(@RequestParam @Length(min = 1, max = 6) @Pattern(regexp = "[A-Z]*") String ticker) {
+    public ResponseEntity<ETF> getByTicker(
+            @RequestParam @Length(min = 1, max = 6) @Pattern(regexp = "[A-Z]*") String ticker) {
         return service.getByTicker(ticker);
     }
 
@@ -67,17 +68,24 @@ public class ETFController {
 
     // TODO: ALL OF THE POST / PUT METHODS WITH APPROPRIATE RETURN CODES.
     @PostMapping
-    public ResponseEntity<ETF> createOne(@RequestBody @Valid ETFDto new_etf) {
+    public ResponseEntity<ETF> createOne(@RequestBody @Valid ETF new_etf) {
         return service.createOne(new_etf);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> updateOneById(@PathVariable("id") @Min(1) int id,
-            @RequestBody @Valid ETFDto updated_etf) {
+            @RequestBody @Valid ETF updated_etf) {
         return service.updateOne(id, updated_etf);
     }
+    // TODO: Update by ticker
+    //
+    // @PutMapping
+    // public ResponseEntity<Void> updateOneByTicker(@RequestParam @Length(min = 1,
+    // max = 6) @Pattern(regexp = "[A-Z]*") String ticker, @RequestBody @Valid
+    // ETFDto updated_etf) {
+    // return service.updateOneByTicker(ticker, updated_etf);
+    // }
 
-    // TODO: ADD BATCH DELETION
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOne(@PathVariable("id") int id) {
         return service.deleteOneById(id);

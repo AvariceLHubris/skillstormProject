@@ -92,16 +92,17 @@ public class ETFService {
         return ResponseEntity.ok(result);
     }
 
-    public ResponseEntity<ETF> createOne(ETFDto dto) {
-        if (this.repo.findByTicker(dto.ticker()).isEmpty()) {
-            return ResponseEntity.status(201).body(this.repo.save(ETF.from_without_id(dto)));
+    public ResponseEntity<ETF> createOne(ETF etf) {
+        if (this.repo.findByTicker(etf.getTicker()).isEmpty()) {
+            return ResponseEntity.status(201).body(this.repo.save(etf));
         }
         return ResponseEntity.status(409).build();
     }
 
-    public ResponseEntity<Void> updateOne(Integer id, ETFDto dto) {
+    public ResponseEntity<Void> updateOne(Integer id, ETF etf) {
         if (this.repo.existsById(id)) {
-            this.repo.save(ETF.from_with_id(id, dto));
+            etf.setId(id);
+            this.repo.save(etf);
             return ResponseEntity.status(204).build();
         }
         return ResponseEntity.status(409).build();

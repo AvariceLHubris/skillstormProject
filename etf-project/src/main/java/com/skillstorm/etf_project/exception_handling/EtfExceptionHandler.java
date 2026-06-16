@@ -23,6 +23,7 @@ public class EtfExceptionHandler {
      * 
      * @param ResponseStatusException Any response status error that has not yet
      * been caught.
+     * 
      * @return A detailed response with appropriate status code and errors attached.
      */
     @ExceptionHandler(ResponseStatusException.class)

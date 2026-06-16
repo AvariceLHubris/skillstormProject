@@ -24,7 +24,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
 /**
- * ETF
+ * ETF model type.
  */
 @Entity
 @Table(name = "ETFS")
