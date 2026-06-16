@@ -10,35 +10,46 @@
     <script src="index.js" defer></script>
 </head>
 
-<body>
+<body class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950">
 
-    <h1 class="bg-amber-100">ETF Manager</h1>
+    <div class="min-h-screen bg-shadow-grey-300 dark:bg-shadow-grey-800 sm:w-full md:w-5xl m-auto">
 
-    <div class="core-section">
-        <!-- TODO: Make button show other section on click   -->
-        <button type="button" class="bg-neutral-100 dark:bg-neutral-800 text-blue-900 dark:text-blue-200">Add New
-            ETF</button>
-        <button type="button" class="bg-neutral-100 dark:bg-neutral-800 text-blue-900 dark:text-blue-200">
-            Fetch ETFs
-        </button>
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Ticker</th>
-                    <th>Expense Ratio</th>
-                    <th>Asset Class</th>
-                    <th>Net Asset Value</th>
-                    <th>Assets Under Management</th>
-                    <th>Number Of Holdings</th>
-                    <th>Inception Date</th>
-                </tr>
+        <h1 class="bg-gray-300 text-center text-4xl p-10 m-12">ETF Manager</h1>
 
-            </thead>
-            <!-- TODO: Add things.  -->
-        </table>
+        <div class="core-section flex-col flex justify-center m-auto">
+            <div class="button-section flex justify-around border-amber-50">
+
+                <!-- TODO: Make button show other section on click   -->
+                <button type="button"
+                    class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Add
+                    New
+                    ETF</button>
+                <button type="button"
+                    class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">
+                    Fetch ETFs
+                </button>
+            </div>
+            <table class="table-auto">
+                <thead class="text-muted-teal-700 dark:text-muted-teal-300">
+                    <tr>
+                        <th>Name</th>
+                        <th>Ticker</th>
+                        <th>Expense Ratio</th>
+                        <th>Asset Class</th>
+                        <th>Net Asset Value</th>
+                        <th>Assets Under Management</th>
+                        <th>Number Of Holdings</th>
+                        <th>Inception Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="etf-table-body">
+                    <!-- TODO: Add things.  -->
+                </tbody>
+            </table>
+        </div>
+
     </div>
-
 </body>
 
 </html>

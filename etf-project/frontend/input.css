@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+@theme {
+    --color-lavender-blush-50: #f6eef3;
+    --color-lavender-blush-100: #eddee6;
+    --color-lavender-blush-200: #dcbcce;
+    --color-lavender-blush-300: #ca9bb5;
+    --color-lavender-blush-400: #b9799c;
+    --color-lavender-blush-500: #a75883;
+    --color-lavender-blush-600: #864669;
+    --color-lavender-blush-700: #64354f;
+    --color-lavender-blush-800: #432335;
+    --color-lavender-blush-900: #21121a;
+    --color-lavender-blush-950: #170c12;
+
+    --color-ash-grey-50: #f1f5ef;
+    --color-ash-grey-100: #e4ebe0;
+    --color-ash-grey-200: #c9d7c1;
+    --color-ash-grey-300: #adc3a2;
+    --color-ash-grey-400: #92af83;
+    --color-ash-grey-500: #779c63;
+    --color-ash-grey-600: #5f7c50;
+    --color-ash-grey-700: #475d3c;
+    --color-ash-grey-800: #303e28;
+    --color-ash-grey-900: #181f14;
+    --color-ash-grey-950: #11160e;
+
+    --color-muted-teal-50: #f0f4f1;
+    --color-muted-teal-100: #e1eae3;
+    --color-muted-teal-200: #c3d5c6;
+    --color-muted-teal-300: #a5c0aa;
+    --color-muted-teal-400: #88aa8d;
+    --color-muted-teal-500: #6a9571;
+    --color-muted-teal-600: #55775a;
+    --color-muted-teal-700: #3f5a44;
+    --color-muted-teal-800: #2a3c2d;
+    --color-muted-teal-900: #151e17;
+    --color-muted-teal-950: #0f1510;
+
+    --color-blue-slate-50: #f0f3f4;
+    --color-blue-slate-100: #e1e7ea;
+    --color-blue-slate-200: #c4d0d4;
+    --color-blue-slate-300: #a6b8bf;
+    --color-blue-slate-400: #89a0a9;
+    --color-blue-slate-500: #6b8894;
+    --color-blue-slate-600: #566d76;
+    --color-blue-slate-700: #405259;
+    --color-blue-slate-800: #2b373b;
+    --color-blue-slate-900: #151b1e;
+    --color-blue-slate-950: #0f1315;
+
+    --color-shadow-grey-50: #f2f2f3;
+    --color-shadow-grey-100: #e6e5e6;
+    --color-shadow-grey-200: #cdcace;
+    --color-shadow-grey-300: #b3b0b5;
+    --color-shadow-grey-400: #9a969c;
+    --color-shadow-grey-500: #817c83;
+    --color-shadow-grey-600: #676369;
+    --color-shadow-grey-700: #4d4a4f;
+    --color-shadow-grey-800: #343135;
+    --color-shadow-grey-900: #1a191a;
+    --color-shadow-grey-950: #121112;
+}
