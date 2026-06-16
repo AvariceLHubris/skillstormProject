@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 import com.skillstorm.etf_project.models.ETF;
 import com.skillstorm.etf_project.models.domain.AssetClass;
-import com.skillstorm.etf_project.dtos.ETFDto;
 import com.skillstorm.etf_project.repositories.ETFRepository;
 
 /**
