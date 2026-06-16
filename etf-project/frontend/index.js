@@ -1,6 +1,10 @@
 const BACKEND_URL = "http://localhost:8080/etfs"
 const allETFs = [];
 
+const addStylingClassToElement = (element, stylingClass) => {
+    element.classList.add(stylingClass);
+}
+
 const addETFToTable = (etf) => {
 
     let tr = document.createElement("tr");
@@ -13,6 +17,7 @@ const addETFToTable = (etf) => {
     let number_of_holdingsTD = document.createElement("td");
     let inception_dateTD = document.createElement("td");
 
+    let buttonGroupTD = document.createElement("div")
     let editBtnTD = document.createElement("td");
     let delBtnTD = document.createElement("td");
 
@@ -25,8 +30,13 @@ const addETFToTable = (etf) => {
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
     inception_dateTD.innerText = etf.inception_date;
 
-    editBtnTD.innerHTML = `<button class="btn btn-primary p-1" id="EDIT-${etf.id}">Edit</button>`;
-    delBtnTD.innerHTML = `<button class="btn btn-secondary p-1" id="DEL-${etf.id}">Delete</button>`;
+    editBtnTD.innerHTML = `<button class="rounded-md bg-muted-teal-400 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}">Edit</button>`;
+    delBtnTD.innerHTML = `<button class="rounded-md bg-muted-teal-400 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}">Delete</button>`;
+    buttonGroupTD.classList.add("flex")
+    buttonGroupTD.classList.add("justify-between")
+    buttonGroupTD.classList.add("my-1")
+    buttonGroupTD.appendChild(editBtnTD);
+    buttonGroupTD.appendChild(delBtnTD);
 
 
     tr.appendChild(nameTD);
@@ -37,8 +47,7 @@ const addETFToTable = (etf) => {
     tr.appendChild(assets_under_managementTD);
     tr.appendChild(number_of_holdingsTD);
     tr.appendChild(inception_dateTD);
-    tr.appendChild(editBtnTD);
-    tr.appendChild(delBtnTD);
+    tr.appendChild(buttonGroupTD);
     tr.setAttribute("id", `TR-${etf.id}`)
 
     let tableBody = document.getElementById("etf-table-body");
