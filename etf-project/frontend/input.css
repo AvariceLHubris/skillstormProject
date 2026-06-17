@@ -96,6 +96,10 @@ body {
     border-right: 1px solid var(--color-shadow-grey-200);
 }
 
+#etf-table th:last-child {
+    border-right: none;
+}
+
 #etf-table th {
     border-bottom: 1px solid var(--color-shadow-grey-200);
 }
