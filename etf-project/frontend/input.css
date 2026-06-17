@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./custom.css";
 
 @theme {
     --color-lavender-blush-50: #f6eef3;
