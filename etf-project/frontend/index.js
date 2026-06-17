@@ -23,11 +23,17 @@ const addETFToTable = (etf) => {
     let nameTD = document.createElement("td");
     let tickerTD = document.createElement("td");
     let expense_ratioTD = document.createElement("td");
+    expense_ratioTD.classList.add("low-priority-column");
     let asset_classTD = document.createElement("td");
+    asset_classTD.classList.add("low-priority-column");
     let net_asset_valueTD = document.createElement("td");
+    net_asset_valueTD.classList.add("low-priority-column");
     let assets_under_managementTD = document.createElement("td");
+    assets_under_managementTD.classList.add("low-priority-column");
     let number_of_holdingsTD = document.createElement("td");
+    number_of_holdingsTD.classList.add("low-priority-column");
     let inception_dateTD = document.createElement("td");
+    inception_dateTD.classList.add("low-priority-column");
 
     let buttonGroupTD = document.createElement("div")
     let editBtnTD = document.createElement("td");
@@ -45,7 +51,7 @@ const addETFToTable = (etf) => {
     inception_dateTD.innerText = etf.inception_date;
 
     editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
-    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
+    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" command="show-modal" commandfor="delete-dialog">Delete</button>`;
     buttonGroupTD.classList.add("flex")
     buttonGroupTD.classList.add("justify-between")
     buttonGroupTD.classList.add("my-1")
