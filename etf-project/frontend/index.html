@@ -34,21 +34,32 @@
             <hr class="bg-ash-grey-300 dark:fill-muted-teal-300 my-3">
 
             <div
-                class="table-section relative flex flex-col w-full h-full overflow-scroll text-gray-700 bg-white dark:bg-shadow-grey-800 shadow-md rounded-xl bg-clip-border overflow-x-auto  scrollbar-thumb-slate-400 scrollbar-track-slate-200 dark:scrollbar-thumb-slate-600 dark:scrollbar-track-slate-800">
-                <table class="w-full text-left table-auto min-w-max">
+                class="table-section w-full h-full overflow-scroll bg-white dark:bg-shadow-grey-800 shadow-md rounded-xl bg-clip-border overflow-x-auto scrollbar-thumb-slate-400 scrollbar-track-slate-200 dark:scrollbar-thumb-slate-600 dark:scrollbar-track-slate-800">
+                <table id="etf-table">
                     <thead class="text-muted-teal-700 dark:text-muted-teal-300 text-sm">
+                        <colgroup>
+                            <col class="col-name">
+                            <col class="col-ticker">
+                            <col class="col-expense">
+                            <col class="col-asset">
+                            <col class="col-nav">
+                            <col class="col-aum">
+                            <col class="col-no-holdings">
+                            <col class="col-date">
+                            <col class="col-actions">
+                        </colgroup>
                         <tr>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Name</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Ticker</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Expense Ratio</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Asset Class</th>
-                            <th title="Net Asset Value" class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">NAV
+                            <th class="p-4">Name</th>
+                            <th class="p-4">Ticker</th>
+                            <th class="p-4">Expense Ratio</th>
+                            <th class="p-4">Asset Class</th>
+                            <th title="Net Asset Value" class="p-4">NAV
                             </th>
                             <th title="Assets Under Management"
-                                class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">AUM</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Number Of Holdings</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Inception Date</th>
-                            <th class="p-4 border-b border-blue-gray-100 bg-blue-gray-50">Actions</th>
+                                class="p-4">AUM</th>
+                            <th class="p-4" title="Number Of Holdings">Holdings</th>
+                            <th class="p-4" title="Inception Date">Date</th>
+                            <th class="p-4">Actions</th>
                         </tr>
                     </thead>
 
