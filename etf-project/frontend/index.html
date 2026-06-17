@@ -10,22 +10,29 @@
     <script src="index.js" defer></script>
 </head>
 
-<body class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950">
+<body class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950 dark:text-blue-slate-300">
 
-    <div class="min-h-screen bg-shadow-grey-300 dark:bg-shadow-grey-800 sm:w-full md:w-7xl m-auto my-8">
+    <div id="overall-container"
+        class="min-h-screen bg-shadow-grey-300 dark:bg-shadow-grey-800 sm:w-full md:w-7xl m-auto my-8">
 
         <div class="pt-5">
-            <h1 class="bg-gray-300 text-center text-4xl p-5 w-1/2 m-auto rounded-md">ETF Manager</h1>
+            <h1 class="bg-gray-300 dark:text-blue-slate-800 text-center text-4xl p-5 w-1/2 m-auto rounded-md">ETF Manager</h1>
         </div>
 
         <div class="core-section flex-col flex justify-center m-auto w-8/9 mt-10">
-            <div class="button-section flex justify-between mb-0.5 mx-5 border-amber-50">
+            <div class="control-section flex justify-between mb-0.5 mx-5 border-amber-50">
 
                 <!-- TODO: Make button show other section on click   -->
                 <button type="button"
                     class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Add
                     New
                     ETF</button>
+                <div class="search flex items-center">
+
+                    <p class="m-1">Search:</p>
+                    <input class="bg-shadow-grey-100 dark:bg-shadow-grey-600 dark:text-blue-slate-100 rounded-md" id="name-search-bar"
+                        type="search" name="Search By Name" placeholder="   Vanguard...">
+                </div>
                 <button type="button" id="fetch-button"
                     class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">
                     Fetch ETFs
@@ -55,8 +62,7 @@
                             <th class="p-4">Asset Class</th>
                             <th title="Net Asset Value" class="p-4">NAV
                             </th>
-                            <th title="Assets Under Management"
-                                class="p-4">AUM</th>
+                            <th title="Assets Under Management" class="p-4">AUM</th>
                             <th class="p-4" title="Number Of Holdings">Holdings</th>
                             <th class="p-4" title="Inception Date">Date</th>
                             <th class="p-4">Actions</th>
