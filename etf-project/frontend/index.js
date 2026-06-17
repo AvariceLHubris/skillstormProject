@@ -30,8 +30,8 @@ const addETFToTable = (etf) => {
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
     inception_dateTD.innerText = etf.inception_date;
 
-    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
-    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
+    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
+    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
     buttonGroupTD.classList.add("flex")
     buttonGroupTD.classList.add("justify-between")
     buttonGroupTD.classList.add("my-1")
