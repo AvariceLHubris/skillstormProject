@@ -6,15 +6,15 @@ const addStylingClassToElement = (element, stylingClass) => {
 }
 
 function nFormatter(num, digits) {
-  const lookup = [
-    { value: 1, symbol: "" },
-    { value: 1e3, symbol: "k" },
-    { value: 1e6, symbol: "Mil." },
-    { value: 1e9, symbol: "Bil." },
-  ];
-  const regexp = /\.0+$|(?<=\.[0-9]*[1-9])0+$/;
-  const item = lookup.findLast(item => num >= item.value);
-  return  "$".concat(item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(" ").concat(item.symbol) : "0");
+    const lookup = [
+        { value: 1, symbol: "" },
+        { value: 1e3, symbol: "K" },
+        { value: 1e6, symbol: "Mil." },
+        { value: 1e9, symbol: "Bil." },
+    ];
+    const regexp = /\.0+$|(?<=\.[0-9]*[1-9])0+$/;
+    const item = lookup.findLast(item => num >= item.value);
+    return "$".concat(item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(" ").concat(item.symbol) : "0");
 }
 
 const addETFToTable = (etf) => {
@@ -35,7 +35,7 @@ const addETFToTable = (etf) => {
 
     nameTD.innerText = etf.name;
     tickerTD.innerText = etf.ticker;
-    expense_ratioTD.innerText = new Intl.NumberFormat("us-EN", {style: "percent", minimumFractionDigits: 2}).format(etf.expenseRatio);
+    expense_ratioTD.innerText = new Intl.NumberFormat("us-EN", { style: "percent", minimumFractionDigits: 2 }).format(etf.expenseRatio);
     asset_classTD.innerText = etf.assetClass;
     net_asset_valueTD.innerText = new Intl.NumberFormat("us-EN", { style: "currency", currency: "USD" }).format(
         etf.netAssetValue,
