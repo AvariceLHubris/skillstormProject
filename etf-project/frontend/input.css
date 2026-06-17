@@ -147,6 +147,10 @@ select option {
     background: var(--color-shadow-grey-800);
 }
 
+.input-popup {
+    display: none;
+}
+
 .dialogue {
     position: fixed;
     top: 50%;
