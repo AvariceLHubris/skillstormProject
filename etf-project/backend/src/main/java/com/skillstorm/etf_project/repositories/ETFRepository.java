@@ -26,6 +26,6 @@ public interface ETFRepository extends CrudRepository<ETF, Integer> {
     @NativeQuery("""
             SELECT * FROM ETFS E
             WHERE SIMILARITY(E.NAME, :name) > 0.1
-            ORDER BY SIMILARITY(E.NAME, :name)""")
+            ORDER BY SIMILARITY(E.NAME, :name) DESC""")
     List<ETF> findByNameFuzzy(String name);
 }
