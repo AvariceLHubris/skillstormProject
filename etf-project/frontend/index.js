@@ -94,6 +94,7 @@ document.getElementById("name-search-bar").addEventListener("input", (input) => 
     let searchURL = new URL(BACKEND_URL);
 
     if (input.target.value == "") {
+        clearETFsTable();
         fetchAndAddETFs();
         return;
     }
