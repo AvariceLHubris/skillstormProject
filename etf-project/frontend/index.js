@@ -1,4 +1,4 @@
-const BACKEND_URL = "http://localhost:8080/etfs"
+const BACKEND_URL = new URL("http://localhost:8080/etfs")
 const allETFs = [];
 
 const addStylingClassToElement = (element, stylingClass) => {
@@ -89,6 +89,39 @@ function fetchAndAddETFs() {
     xhr.send();
 
 }
+
+document.getElementById("name-search-bar").addEventListener("input", (input) => {
+    let searchURL = new URL(BACKEND_URL);
+
+    if (input.target.value == "") {
+        fetchAndAddETFs();
+        return;
+    }
+    searchURL.search = new URLSearchParams({
+        "name": input.target.value
+    });
+
+    fetch(searchURL).
+        then(response => {
+
+            if (response.status === 200) {
+                return response.json();
+            }
+        }
+        )
+        .then(data => {
+            if (!data) {
+                return;
+            }
+
+            clearETFsTable()
+            data.forEach(etf => addETFToTable(etf));
+        })
+        .catch(error => {
+            console.error("Error on search: " + error);
+        })
+
+});
 
 function editETF() {
     console.log("hi");
