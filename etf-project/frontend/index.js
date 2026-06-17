@@ -97,6 +97,7 @@ function fetchAndAddETFs() {
 
 }
 
+// Search bar event listener
 document.getElementById("etf-search-bar").addEventListener("input", (input) => {
     let searchURL = new URL(BACKEND_URL);
     let searchMode = document.getElementById("search-mode").value;
@@ -154,6 +155,7 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
 
 });
 
+// Deletion submission event function
 const activateDeleteETF = (etfID) => {
     let popup = document.getElementById("delete-popup");
     popup.style.display = "block";
@@ -167,8 +169,6 @@ const activateDeleteETF = (etfID) => {
         }
     }
 
-    console.log(selectedETF);
-
     document.getElementById("delete-etf-name").value = selectedETF.name;
     document.getElementById("delete-etf-ticker").value = selectedETF.ticker;
     document.getElementById("delete-etf-expense-ratio").value = new Intl.NumberFormat("us-EN", { style: "percent", minimumFractionDigits: 2 }).format(
@@ -181,18 +181,19 @@ const activateDeleteETF = (etfID) => {
     document.getElementById("delete-etf-date").value = selectedETF.inception_date;
 }
 
+// Deletion submission event listener
 document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo) => {
 
     // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
     eventInfo.preventDefault();
 
     // sending DELETE request
-    fetch(BACKEND_URL + `/${selectedMovie.id}`, { method: "DELETE" })
+    fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
         .then((httpResponse) => {
 
             if (httpResponse.status === 204) {
                 // remove the movie from the table
-                removeMovieFromTable(selectedMovie.id);
+                removeETFFromTable(selectedETF.id);
             }
         })
         .catch((error) => {
@@ -206,13 +207,27 @@ document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo
         })
 });
 
+// Deletion close event listener
+document.getElementById("delete-popup-close").addEventListener("click", (eventInfo) => {
 
-function editETF() {
-    console.log("hi");
+    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
+    eventInfo.preventDefault();
+
+    selectedETF = null;
+    resetForms();
+});
+
+const removeETFFromTable = (etfID) => {
+    document.getElementById(`TR-${etfID}`).remove();
 }
 
-function deleteETF() {
-    console.log("bye");
+function resetForms() {
+    document.getElementById("delete-popup").style.display = "none";
+    // document.getElementById("update-popup").style.display = none;
+    // document.getElementById("add-popup").style.display = none;
+}
+
+function editETF() {
 }
 
 function clearETFsTable() {
@@ -224,15 +239,18 @@ function clearETFsTable() {
     allETFs.length = 0;
 }
 
+// Load on page open
 document.addEventListener("DOMContentLoaded", () => {
     fetchAndAddETFs()
 });
 
+// Re-fetch
 document.getElementById("fetch-button").addEventListener("click", () => {
     clearETFsTable();
     fetchAndAddETFs();
 });
 
+// TODO: Change to make relevant.
 document.getElementById("new-movie-form").addEventListener("submit",
     (eventinfo) => {
         eventinfo.preventDefault();
