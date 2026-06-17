@@ -5,6 +5,18 @@ const addStylingClassToElement = (element, stylingClass) => {
     element.classList.add(stylingClass);
 }
 
+function nFormatter(num, digits) {
+  const lookup = [
+    { value: 1, symbol: "" },
+    { value: 1e3, symbol: "k" },
+    { value: 1e6, symbol: "Mil." },
+    { value: 1e9, symbol: "Bil." },
+  ];
+  const regexp = /\.0+$|(?<=\.[0-9]*[1-9])0+$/;
+  const item = lookup.findLast(item => num >= item.value);
+  return  "$".concat(item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(" ").concat(item.symbol) : "0");
+}
+
 const addETFToTable = (etf) => {
 
     let tr = document.createElement("tr");
@@ -23,15 +35,17 @@ const addETFToTable = (etf) => {
 
     nameTD.innerText = etf.name;
     tickerTD.innerText = etf.ticker;
-    expense_ratioTD.innerText = etf.expenseRatio;
+    expense_ratioTD.innerText = new Intl.NumberFormat("us-EN", {style: "percent", minimumFractionDigits: 2}).format(etf.expenseRatio);
     asset_classTD.innerText = etf.assetClass;
-    net_asset_valueTD.innerText = etf.netAssetValue;
-    assets_under_managementTD.innerText = etf.assetsUnderManagement;
+    net_asset_valueTD.innerText = new Intl.NumberFormat("us-EN", { style: "currency", currency: "USD" }).format(
+        etf.netAssetValue,
+    );
+    assets_under_managementTD.innerText = nFormatter(etf.assetsUnderManagement, 4);
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
     inception_dateTD.innerText = etf.inception_date;
 
-    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
-    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
+    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
+    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
     buttonGroupTD.classList.add("flex")
     buttonGroupTD.classList.add("justify-between")
     buttonGroupTD.classList.add("my-1")
@@ -102,3 +116,38 @@ document.getElementById("fetch-button").addEventListener("click", () => {
     fetchAndAddETFs();
 });
 
+document.getElementById("new-movie-form").addEventListener("submit",
+    (eventinfo) => {
+        eventinfo.preventDefault();
+
+        let input = new FormData(document.getElementById("new-movie-form"));
+
+        const newMov = {
+            title: input.get("new-movie-title"),
+            rating: input.get("new-movie-rating"),
+            genre: input.get("new-movie-genre"),
+            director: {
+                firstName: input.get("new-movie-firstname"),
+                lastName: input.get("new-movie-lastname")
+            }
+        };
+
+        fetch(BACKEND_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newMov)
+        })
+            .then((httpresponse) => {
+                if (httpresponse.status === 201) { return httpresponse.json(); }
+            })
+            .then((httpresponse) => {
+                const movieData = httpresponse.json();
+                addETFToTable(movieData);
+
+            }).catch((error) => {
+                console.error("Oh noes!!!");
+            });
+
+    });

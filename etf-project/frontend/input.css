@@ -75,7 +75,6 @@ body {
     width: 95%;
     margin: 10px auto;
     border-collapse: collapse;
-    border-top: 1px solid var(--color-shadow-grey-200);
     border-bottom: 1px solid var(--color-shadow-grey-200);
 }
 
@@ -92,25 +91,41 @@ body {
     background-color: var(--color-shadow-grey-900);
 }
 
+#etf-table tbody>tr>td,
+#etf-table th {
+    border-right: 1px solid var(--color-shadow-grey-200);
+}
+
+#etf-table th {
+    border-bottom: 1px solid var(--color-shadow-grey-200);
+}
+
+td:last-child,
+th:last-child {
+    border-right: none;
+}
+
+
+
 .col-name {
     width: 10rem;
     overflow-inline: clip;
     overflow-wrap: unset;
 }
 
-.col-expense,
-.col-nav,
-.col-no-holdings,
 .col-ticker {
     width: 5rem;
 }
 
-    {}
+.col-actions {
+    width: 7rem;
+}
 
-.col-asset {}
-
-.col-aum {}
-
-.col-date {}
-
-.col-actions { width:  7rem;}
+.col-asset,
+.col-expense,
+.col-no-holdings,
+.col-nav,
+.col-aum,
+.col-date {
+    width: auto;
+}
