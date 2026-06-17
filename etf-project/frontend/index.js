@@ -30,8 +30,8 @@ const addETFToTable = (etf) => {
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
     inception_dateTD.innerText = etf.inception_date;
 
-    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}">Edit</button>`;
-    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}">Delete</button>`;
+    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
+    delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="deleteETF()">Delete</button>`;
     buttonGroupTD.classList.add("flex")
     buttonGroupTD.classList.add("justify-between")
     buttonGroupTD.classList.add("my-1")
@@ -76,12 +76,21 @@ function fetchAndAddETFs() {
 
 }
 
+function editETF() {
+    console.log("hi");
+}
+
+function deleteETF() {
+    console.log("bye");
+}
+
 function clearETFsTable() {
     let table_body = document.getElementById("etf-table-body");
 
     while (table_body.firstChild) {
         table_body.removeChild(table_body.firstChild);
     }
+    allETFs.length = 0;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
