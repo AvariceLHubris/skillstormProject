@@ -69,6 +69,7 @@ body {
     background-size: 21px 21px;
 }
 
+/* Table Styling */
 #etf-table {
     text-align: left;
     table-layout: fixed;
@@ -109,8 +110,6 @@ th:last-child {
     border-right: none;
 }
 
-
-
 .col-name {
     width: 10rem;
     overflow-inline: clip;
@@ -132,4 +131,10 @@ th:last-child {
 .col-aum,
 .col-date {
     width: auto;
+}
+
+/* Select Styling */
+select option {
+  margin: 40px;
+  background: var(--color-shadow-grey-800);
 }

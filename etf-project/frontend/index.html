@@ -30,10 +30,13 @@
                     ETF</button>
                 <div class="search flex items-center">
 
-                    <p class="m-1">Search:</p>
-                    <input class="bg-shadow-grey-100 dark:bg-shadow-grey-600 dark:text-blue-slate-100 rounded-md"
-                        id="etf-search-bar" type="search"  placeholder="   Vanguard...">
-                    <select id="search-mode">
+                    <p class="m-2">Search:</p>
+
+                    <input class="bg-shadow-grey-100 dark:bg-shadow-grey-600 dark:text-blue-slate-100 rounded-md p-2"
+                        id="etf-search-bar" type="search" placeholder="   Vanguard...">
+
+                    <select id="search-mode"
+                        class="block w-full mx-1 px-2 py-2.5 border rounded-md text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
                         <option value="name-fuzzy">Name</option>
                         <option value="ticker-start">Ticker (Starting)</option>
                         <option value="ticker">Ticker (Exact)</option>
