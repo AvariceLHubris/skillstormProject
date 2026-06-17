@@ -109,12 +109,12 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
 
         case "ticker-start":
             searchURL.search = new URLSearchParams({
-                "tickerStartsWith": input.target.value
+                "tickerStartsWith": input.target.value.toUpperCase()
             });
             break;
         case "ticker":
             searchURL.search = new URLSearchParams({
-                "ticker": input.target.value
+                "ticker": input.target.value.toUpperCase()
             })
     }
 
