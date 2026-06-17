@@ -90,17 +90,33 @@ function fetchAndAddETFs() {
 
 }
 
-document.getElementById("name-search-bar").addEventListener("input", (input) => {
+document.getElementById("etf-search-bar").addEventListener("input", (input) => {
     let searchURL = new URL(BACKEND_URL);
+    let searchMode = document.getElementById("search-mode").value;
 
     if (input.target.value == "") {
         clearETFsTable();
         fetchAndAddETFs();
         return;
     }
-    searchURL.search = new URLSearchParams({
-        "name": input.target.value
-    });
+
+    switch (searchMode) {
+        case "name-fuzzy":
+            searchURL.search = new URLSearchParams({
+                "name": input.target.value
+            });
+            break;
+
+        case "ticker-start":
+            searchURL.search = new URLSearchParams({
+                "tickerStartsWith": input.target.value
+            });
+            break;
+        case "ticker":
+            searchURL.search = new URLSearchParams({
+                "ticker": input.target.value
+            })
+    }
 
     fetch(searchURL).
         then(response => {
@@ -115,11 +131,18 @@ document.getElementById("name-search-bar").addEventListener("input", (input) => 
                 return;
             }
 
+            // Clear previous content.
             clearETFsTable()
-            data.forEach(etf => addETFToTable(etf));
+
+            if (Array.isArray(data)) {
+                data.forEach(etf => addETFToTable(etf));
+            }
+            else {
+                addETFToTable(data);
+            }
         })
         .catch(error => {
-            console.error("Error on search: " + error);
+            console.error(`Error on search (mode: '${searchMode}'):  ${error}`);
         })
 
 });

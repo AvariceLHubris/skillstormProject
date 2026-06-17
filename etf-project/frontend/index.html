@@ -32,7 +32,13 @@
 
                     <p class="m-1">Search:</p>
                     <input class="bg-shadow-grey-100 dark:bg-shadow-grey-600 dark:text-blue-slate-100 rounded-md"
-                        id="name-search-bar" type="search" name="Search By Name" placeholder="   Vanguard...">
+                        id="etf-search-bar" type="search"  placeholder="   Vanguard...">
+                    <select id="search-mode">
+                        <option value="name-fuzzy">Name</option>
+                        <option value="ticker-start">Ticker (Starting)</option>
+                        <option value="ticker">Ticker (Exact)</option>
+                    </select>
+
                 </div>
                 <button type="button" id="fetch-button"
                     class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">
