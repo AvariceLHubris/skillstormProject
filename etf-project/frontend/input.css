@@ -72,6 +72,10 @@ body {
 }
 
 /* Table Styling */
+.table-section {
+    height: 80vh;
+}
+
 #etf-table {
     text-align: left;
     table-layout: fixed;
@@ -148,6 +152,7 @@ select option {
     background: var(--color-shadow-grey-800);
 }
 
+/* Popup Styling */
 .input-popup {
     display: none;
 }
