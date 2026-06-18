@@ -43,15 +43,22 @@ const addETFToTable = (etf, bottomOfTable = true) => {
     let delBtnTD = document.createElement("td");
 
     nameTD.innerText = etf.name;
+    nameTD.title = nameTD.innerText;
     tickerTD.innerText = etf.ticker;
     expense_ratioTD.innerText = new Intl.NumberFormat("us-EN", { style: "percent", minimumFractionDigits: 2 }).format(etf.expenseRatio);
+    expense_ratioTD.title = expense_ratioTD.innerText;
     asset_classTD.innerText = etf.assetClass;
+    asset_classTD.title = asset_classTD.innerText;
     net_asset_valueTD.innerText = new Intl.NumberFormat("us-EN", { style: "currency", currency: "USD" }).format(
         etf.netAssetValue,
     );
+    net_asset_valueTD.title = net_asset_valueTD.innerText;
     assets_under_managementTD.innerText = nFormatter(etf.assetsUnderManagement, 4);
+    assets_under_managementTD.title = assets_under_managementTD.innerText;
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
+    number_of_holdingsTD.title = number_of_holdingsTD.innerText;
     inception_dateTD.innerText = etf.inceptionDate;
+    inception_dateTD.title = inception_dateTD.innerText;
 
     editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
     delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="activateDeleteETF(${etf.id})">Delete</button>`;
