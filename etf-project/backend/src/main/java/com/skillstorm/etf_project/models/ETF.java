@@ -66,13 +66,13 @@ public class ETF {
 
     @PastOrPresent
     @Column(name = "inception_date")
-    private LocalDate inception_date;
+    private LocalDate inceptionDate;
 
     public ETF() {
     }
 
     public ETF(Integer id, String name, String ticker, Float expenseRatio, AssetClass assetClass, Float netAssetValue,
-            BigInteger assetsUnderManagement, Integer numberOfHoldings, LocalDate inception_date) {
+            BigInteger assetsUnderManagement, Integer numberOfHoldings, LocalDate inceptionDate) {
         this.id = id;
         this.name = name;
         this.ticker = ticker.toUpperCase();
@@ -81,7 +81,7 @@ public class ETF {
         this.netAssetValue = netAssetValue;
         this.assetsUnderManagement = assetsUnderManagement;
         this.numberOfHoldings = numberOfHoldings;
-        this.inception_date = inception_date;
+        this.inceptionDate = inceptionDate;
     }
 
     public int getId() {
@@ -149,24 +149,24 @@ public class ETF {
         this.numberOfHoldings = numberOfHoldings;
     }
 
-    public LocalDate getInception_date() {
-        return inception_date;
+    public LocalDate getInceptionDate() {
+        return inceptionDate;
     }
 
-    public void setInception_date(LocalDate inception_date) {
-        this.inception_date = inception_date;
+    public void setInceptionDate(LocalDate inceptionDate) {
+        this.inceptionDate = inceptionDate;
     }
 
     // Shorthand, because Rust is better.
     public static ETF from_without_id(ETFDto dto) {
         return new ETF(null, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
                 dto.assetsUnderManagement(),
-                dto.numberOfHoldings(), dto.inception_date());
+                dto.numberOfHoldings(), dto.inceptionDate());
     }
 
     public static ETF from_with_id(Integer id, ETFDto dto) {
         return new ETF(id, dto.name(), dto.ticker(), dto.expenseRatio(), dto.assetClass(), dto.netAssetValue(),
                 dto.assetsUnderManagement(),
-                dto.numberOfHoldings(), dto.inception_date());
+                dto.numberOfHoldings(), dto.inceptionDate());
     }
 }

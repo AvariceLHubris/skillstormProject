@@ -49,7 +49,7 @@ const addETFToTable = (etf) => {
     );
     assets_under_managementTD.innerText = nFormatter(etf.assetsUnderManagement, 4);
     number_of_holdingsTD.innerText = etf.numberOfHoldings;
-    inception_dateTD.innerText = etf.inception_date;
+    inception_dateTD.innerText = etf.inceptionDate;
 
     editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
     delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="activateDeleteETF(${etf.id})">Delete</button>`;
@@ -178,7 +178,7 @@ const activateDeleteETF = (etfID) => {
         selectedETF.netAssetValue);
     document.getElementById("delete-etf-aum").value = nFormatter(selectedETF.assetsUnderManagement, 4);
     document.getElementById("delete-etf-holdings").value = selectedETF.numberOfHoldings;
-    document.getElementById("delete-etf-date").value = selectedETF.inception_date;
+    document.getElementById("delete-etf-date").value = selectedETF.inceptionDate;
 }
 
 // Deletion submission event listener

@@ -17,5 +17,5 @@ public record ETFDto(
         float netAssetValue,
         BigInteger assetsUnderManagement,
         int numberOfHoldings,
-        LocalDate inception_date) {
+        LocalDate inceptionDate) {
 }
