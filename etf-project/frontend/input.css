@@ -200,7 +200,7 @@ label {
 
 
 /* Media Queries */
-@media (width <=650px) {
+@media (width <=850px) {
     .low-priority-column {
         display: none;
         width: 0px;
