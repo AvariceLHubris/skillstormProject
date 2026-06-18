@@ -2,9 +2,11 @@ const BACKEND_URL = new URL("http://localhost:8080/etfs")
 const allETFs = [];
 let selectedETF;
 
+// Formatting functions
 const addStylingClassToElement = (element, stylingClass) => {
     element.classList.add(stylingClass);
 }
+
 
 function nFormatter(num, digits) {
     const lookup = [
@@ -18,8 +20,8 @@ function nFormatter(num, digits) {
     return "$".concat(item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(" ").concat(item.symbol) : "0");
 }
 
+// Table functions
 const addETFToTable = (etf) => {
-
     let tr = document.createElement("tr");
     let nameTD = document.createElement("td");
     let tickerTD = document.createElement("td");
@@ -77,6 +79,12 @@ const addETFToTable = (etf) => {
     allETFs.push(etf);
 }
 
+const removeETFFromTable = (etfID) => {
+    document.getElementById(`TR-${etfID}`).remove();
+}
+
+
+// Interaction functions for table
 function fetchAndAddETFs() {
 
     let xhr = new XMLHttpRequest();
@@ -155,6 +163,49 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
 
 });
 
+// Addtion activation function
+const activateAddETF = (etfID) => {
+    let popup = document.getElementById("new-popup");
+    popup.style.display = "block";
+}
+
+// Activation close event listener
+document.getElementById("new-popup-close").addEventListener("click", (eventInfo) => {
+
+    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
+    eventInfo.preventDefault();
+
+    selectedETF = null;
+    resetForms();
+});
+
+
+// Deletion submission event listener
+document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo) => {
+
+    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
+    eventInfo.preventDefault();
+
+    // sending DELETE request
+    fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
+        .then((httpResponse) => {
+
+            if (httpResponse.status === 204) {
+                // remove the movie from the table
+                removeETFFromTable(selectedETF.id);
+            }
+        })
+        .catch((error) => {
+            // show an error message to the user, with a toast or alert
+            // BE VERY CAREFUL ABOUT SHOWING ERROR MESSAGES TO USERS
+            console.error("ERROR OCCURED: " + error);
+        })
+        .finally(() => {
+            // finally runs every time, regardless of if an error was thrown or not
+            resetForms();
+        })
+});
+
 // Deletion submission event function
 const activateDeleteETF = (etfID) => {
     let popup = document.getElementById("delete-popup");
@@ -217,14 +268,11 @@ document.getElementById("delete-popup-close").addEventListener("click", (eventIn
     resetForms();
 });
 
-const removeETFFromTable = (etfID) => {
-    document.getElementById(`TR-${etfID}`).remove();
-}
 
 function resetForms() {
+    document.getElementById("new-popup").style.display = "none";
     document.getElementById("delete-popup").style.display = "none";
     // document.getElementById("update-popup").style.display = none;
-    // document.getElementById("add-popup").style.display = none;
 }
 
 function editETF() {
