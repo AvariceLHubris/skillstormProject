@@ -151,6 +151,10 @@ select option {
     display: none;
 }
 
+.input-popup input {
+    text-align: center;
+}
+
 .dialogue {
     position: fixed;
     top: 50%;
