@@ -85,10 +85,10 @@ body {
     text-align: center;
 }
 
-/* #etf-table thead { */
-/*     text-align: left; */
-/*     background-color: var(--color-shadow-grey-700); */
-/* } */
+#etf-table thead {
+    text-align: center;
+    background-color: var(--color-shadow-grey-700);
+}
 
 #etf-table tbody tr:nth-child(odd) {
     background-color: var(--color-shadow-grey-900);
