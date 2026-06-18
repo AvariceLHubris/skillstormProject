@@ -195,6 +195,16 @@ select option {
     overflow: hidden;
 }
 
+/* Allow input elements to collapse like text inputs */
+.form-label-container select {
+  min-width: 0;
+  width: 100%;
+}
+.form-label-container input {
+    min-width: 0;
+    width: 100%;
+}
+
 .button-container {
     display: flex;
     justify-content: space-between;
