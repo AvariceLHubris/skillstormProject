@@ -2,6 +2,29 @@ const BACKEND_URL = new URL("http://localhost:8080/etfs")
 const allETFs = [];
 let selectedETF;
 
+// Message popup on success & failure.
+function showMessage(message, type = "success") {
+    const container = document.getElementById("message-container");
+    const messageElement = document.createElement("div");
+
+    if (type == "error") {
+
+        messageElement.style.backgroundColor = "var(--color-red-950)"
+    } else {
+        messageElement.style.backgroundColor = "var(--color-shadow-grey-800)"
+    }
+
+    messageElement.innerText = message;
+    container.appendChild(messageElement);
+
+    // Animate it.
+    requestAnimationFrame(() => { messageElement.style.opacity = "1"; });
+    setTimeout(() => {
+        messageElement.style.opacity = "0";
+        setTimeout(() => messageElement.remove(), 300);
+    }, 4000);
+}
+
 // Formatting functions
 const addStylingClassToElement = (element, stylingClass) => {
     element.classList.add(stylingClass);
@@ -126,6 +149,10 @@ function fetchAndAddETFs() {
     xhr.onreadystatechange = () => {
         // 4 -> Request completed.
         if (xhr.readyState === 4) {
+            if (xhr.status !== 200) {
+                showMessage("Failed to load ETFs. Is the server running?", "error");
+                return;
+            }
             let etfs = JSON.parse(xhr.responseText);
 
             console.log(etfs);
@@ -193,6 +220,7 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
         })
         .catch(error => {
             console.error(`Error on search (mode: '${searchMode}'):  ${error}`);
+            showMessage("Search failed. Please try again.", "error");
         })
 
 });
@@ -241,13 +269,15 @@ document.getElementById("new-etf-form").addEventListener("submit",
         })
             .then((httpresponse) => {
                 if (httpresponse.status === 201) { return httpresponse.json(); }
+                throw new Error(`Unexpected status: ${httpresponse.status}`);
             })
             .then((httpresponse) => {
                 const etfData = httpresponse;
                 addETFToTable(etfData, false);
-
+                showMessage(`"${etfData.name}" was added successfully.`);
             }).catch((error) => {
                 console.error("Oh noes!!!: " + error);
+                showMessage("Failed to create ETF. Please try again.", "error");
             })
             .finally(() => {
                 resetForms();
@@ -311,10 +341,14 @@ document.getElementById("update-etf-form").addEventListener("submit",
             .then((httpresponse) => {
                 if (httpresponse.status === 204) {
                     editETFInTable(updatedEtf);
+                    showMessage(`"${updatedEtf.name}" was updated successfully.`);
+                } else {
+                    throw new Error(`Unexpected status: ${httpresponse.status}`);
                 }
             })
             .catch((error) => {
                 console.error("Oh noes!!!: " + error);
+                showMessage("Failed to update ETF. Please try again.", "error");
             })
             .finally(() => {
                 resetForms();
@@ -363,13 +397,16 @@ document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo
 
     fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
         .then((httpResponse) => {
-
             if (httpResponse.status === 204) {
+                showMessage(`"${selectedETF.name}" was deleted.`);
                 removeETFFromTable(selectedETF.id);
+            } else {
+                throw new Error(`Unexpected status: ${httpResponse.status}`);
             }
         })
         .catch((error) => {
             console.error("ERROR OCCURED: " + error);
+            showMessage("Failed to delete ETF. Please try again.", "error");
         })
         .finally(() => {
             resetForms();
