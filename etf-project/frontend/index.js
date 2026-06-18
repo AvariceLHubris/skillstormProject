@@ -273,7 +273,7 @@ const activateUpdateETF = (etfID) => {
 
     document.getElementById("update-etf-name").value = selectedETF.name;
     document.getElementById("update-etf-ticker").value = selectedETF.ticker;
-    document.getElementById("update-etf-expense-ratio").value = selectedETF.expenseRatio;
+    document.getElementById("update-etf-expense-ratio").value = selectedETF.expenseRatio * 100;
     document.getElementById("update-etf-asset-class").value = selectedETF.assetClass;
     document.getElementById("update-etf-nav").value = selectedETF.netAssetValue;
     document.getElementById("update-etf-aum").value = selectedETF.assetsUnderManagement;
@@ -293,7 +293,6 @@ document.getElementById("update-etf-form").addEventListener("submit",
             id: selectedETF.id, // Note the ID is set from the existing data.
             name: input.get("update-etf-name"),
             ticker: input.get("update-etf-ticker").toUpperCase(),
-            ticker: input.get("update-etf-ticker"),
             expenseRatio: input.get("update-etf-expense-ratio") / 100,
             assetClass: input.get("update-etf-asset-class"),
             netAssetValue: input.get("update-etf-nav"),
