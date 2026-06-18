@@ -21,7 +21,7 @@ function nFormatter(num, digits) {
 }
 
 // Table functions
-const addETFToTable = (etf) => {
+const addETFToTable = (etf, bottomOfTable = true) => {
     let tr = document.createElement("tr");
     let nameTD = document.createElement("td");
     let tickerTD = document.createElement("td");
@@ -74,7 +74,13 @@ const addETFToTable = (etf) => {
     tr.setAttribute("id", `TR-${etf.id}`)
 
     let tableBody = document.getElementById("etf-table-body");
-    tableBody.appendChild(tr);
+
+    if (bottomOfTable) {
+        tableBody.appendChild(tr);
+    }
+    else {
+        tableBody.insertBefore(tr, tableBody.firstChild);
+    }
 
     allETFs.push(etf);
 }
@@ -169,7 +175,7 @@ const activateAddETF = (etfID) => {
     popup.style.display = "block";
 }
 
-// Activation close event listener
+// Addition close event listener
 document.getElementById("new-popup-close").addEventListener("click", (eventInfo) => {
 
     // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
@@ -179,6 +185,49 @@ document.getElementById("new-popup-close").addEventListener("click", (eventInfo)
     resetForms();
 });
 
+// Addition submission event listener
+document.getElementById("new-etf-form").addEventListener("submit",
+    (eventinfo) => {
+        eventinfo.preventDefault();
+
+        let input = new FormData(document.getElementById("new-etf-form"));
+
+        const newEtf = {
+            id: null,
+            name: input.get("new-etf-name"),
+            ticker: input.get("new-etf-ticker"),
+            expenseRatio: input.get("new-etf-expense-ratio"),
+            assetClass: input.get("new-etf-asset-class"),
+            netAssetValue: input.get("new-etf-nav"),
+            assetsUnderManagement: input.get("new-etf-aum"),
+            numberOfHoldings: input.get("new-etf-holdings"),
+            inceptionDate: input.get("new-etf-date")
+        };
+
+        fetch(BACKEND_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newEtf)
+        })
+            .then((httpresponse) => {
+                if (httpresponse.status === 201) { return httpresponse.json(); }
+            })
+            .then((httpresponse) => {
+                const etfData = httpresponse;
+                addETFToTable(etfData, false);
+
+            }).catch((error) => {
+                console.error("Oh noes!!!: " + error);
+            })
+            .finally(() => {
+                resetForms();
+            }
+            );
+
+
+    });
 
 // Deletion submission event listener
 document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo) => {
@@ -298,39 +347,3 @@ document.getElementById("fetch-button").addEventListener("click", () => {
     fetchAndAddETFs();
 });
 
-// TODO: Change to make relevant.
-document.getElementById("new-movie-form").addEventListener("submit",
-    (eventinfo) => {
-        eventinfo.preventDefault();
-
-        let input = new FormData(document.getElementById("new-movie-form"));
-
-        const newMov = {
-            title: input.get("new-movie-title"),
-            rating: input.get("new-movie-rating"),
-            genre: input.get("new-movie-genre"),
-            director: {
-                firstName: input.get("new-movie-firstname"),
-                lastName: input.get("new-movie-lastname")
-            }
-        };
-
-        fetch(BACKEND_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(newMov)
-        })
-            .then((httpresponse) => {
-                if (httpresponse.status === 201) { return httpresponse.json(); }
-            })
-            .then((httpresponse) => {
-                const movieData = httpresponse.json();
-                addETFToTable(movieData);
-
-            }).catch((error) => {
-                console.error("Oh noes!!!");
-            });
-
-    });
