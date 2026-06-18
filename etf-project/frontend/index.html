@@ -31,7 +31,7 @@
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-expense-ratio">Expense Ratio</label>
-                    <input required type="number" min=0 max=1 step="0.01"
+                    <input required type="number" min=0 max=100 step="0.01"
                         class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
                         id="new-etf-expense-ratio" name="new-etf-expense-ratio">
                 </div>
@@ -49,7 +49,7 @@
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-nav">NAV</label>
-                    <input required type="number" min="1" step="1"
+                    <input required type="number" min="1" step="0.01"
                         class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="new-etf-nav"
                         name="new-etf-nav">
                 </div>
@@ -75,6 +75,76 @@
             </div>
             <div class="button-container">
                 <button id="new-popup-close" type="button"
+                    class="rounded-md bg-red-800 mr-1 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Close</button>
+                <button type="submit"
+                    class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="update-popup"
+        class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950 dark:text-blue-slate-300 input-popup">
+        <form id="update-etf-form" action="#" class="dialogue">
+            <h3 class="font-bold text-3xl dark:bg-shadow-grey-100 dark:text-ash-grey-500 p-3 rounded-md">Update ETF</h3>
+            <div class="update-form-grid">
+                <div class="form-label-container">
+                    <label for="update-etf-name">ETF Name</label>
+                    <input required type="text" minlength="2" maxlength="25"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                        id="update-etf-name" name="update-etf-name">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-ticker">Ticker</label>
+                    <input type="text" minlength="1" maxlength="6" autocapitalize="characters"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 ticker"
+                        id="update-etf-ticker" name="update-etf-ticker">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-expense-ratio">Expense Ratio</label>
+                    <input required type="number" min=0 max=100 step="0.01"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                        id="update-etf-expense-ratio" name="update-etf-expense-ratio">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-asset-class">Asset Class</label>
+                    <select class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 text-center"
+                        id="update-etf-asset-class" name="update-etf-asset-class">
+                        <option value="EQUITY">Equity</option>
+                        <option value="FIXED_INCOME">Fixed Income</option>
+                        <option value="COMMODITY">Commodity</option>
+                        <option value="REAL_ESTATE">Real Estate</option>
+                        <option value="MULTI_ASSET">Multi-Asset</option>
+                    </select>
+
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-nav">NAV</label>
+                    <input required type="number" min="1" step="0.01"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="update-etf-nav"
+                        name="update-etf-nav">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-aum">AUM</label>
+                    <input required type="number" min="1" step="1"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="update-etf-aum"
+                        name="update-etf-aum">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-holdings">Holdings</label>
+                    <input required type="number" min="1" step="1"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                        id="update-etf-holdings" name="update-etf-holdings">
+                </div>
+                <div class="form-label-container">
+                    <label for="update-etf-date">Date</label>
+                    <input required type="date"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 text-center"
+                        id="update-etf-date" name="update-etf-date">
+                </div>
+
+            </div>
+            <div class="button-container">
+                <button id="update-popup-close" type="button"
                     class="rounded-md bg-red-800 mr-1 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Close</button>
                 <button type="submit"
                     class="rounded-md bg-muted-teal-400 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-ash-grey-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer">Submit</button>

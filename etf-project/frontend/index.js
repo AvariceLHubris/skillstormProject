@@ -20,8 +20,7 @@ function nFormatter(num, digits) {
     return "$".concat(item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(" ").concat(item.symbol) : "0");
 }
 
-// Table functions
-const addETFToTable = (etf, bottomOfTable = true) => {
+const createETFRow = (etf) => {
     let tr = document.createElement("tr");
     let nameTD = document.createElement("td");
     let tickerTD = document.createElement("td");
@@ -60,7 +59,7 @@ const addETFToTable = (etf, bottomOfTable = true) => {
     inception_dateTD.innerText = etf.inceptionDate;
     inception_dateTD.title = inception_dateTD.innerText;
 
-    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="editETF()">Edit</button>`;
+    editBtnTD.innerHTML = `<button class="rounded-md bg-yellow-500 ml-2 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-yellow-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="EDIT-${etf.id}" onclick="activateUpdateETF(${etf.id})">Edit</button>`;
     delBtnTD.innerHTML = `<button class="rounded-md bg-red-800 mr-1 px-1.5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer" id="DEL-${etf.id}" onclick="activateDeleteETF(${etf.id})">Delete</button>`;
     buttonGroupTD.classList.add("flex")
     buttonGroupTD.classList.add("justify-between")
@@ -80,6 +79,13 @@ const addETFToTable = (etf, bottomOfTable = true) => {
     tr.appendChild(buttonGroupTD);
     tr.setAttribute("id", `TR-${etf.id}`)
 
+    return tr;
+}
+
+// Table functions
+const addETFToTable = (etf, bottomOfTable = true) => {
+
+    let tr = createETFRow(etf);
     let tableBody = document.getElementById("etf-table-body");
 
     if (bottomOfTable) {
@@ -94,6 +100,21 @@ const addETFToTable = (etf, bottomOfTable = true) => {
 
 const removeETFFromTable = (etfID) => {
     document.getElementById(`TR-${etfID}`).remove();
+}
+
+const editETFInTable = (updatedEtf) => {
+    let oldETFRow = document.getElementById(`TR-${updatedEtf.id}`);
+
+    oldETFRow.replaceWith(
+        createETFRow(updatedEtf)
+    );
+
+    for (let i = 0; i < allETFs.length; i++) {
+        if (allETFs[i].id == updatedEtf.id) {
+            allETFs[i] = updatedEtf;
+            break;
+        }
+    }
 }
 
 
@@ -177,7 +198,7 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
 });
 
 // Addtion activation function
-const activateAddETF = (etfID) => {
+const activateAddETF = () => {
     let popup = document.getElementById("new-popup");
     popup.style.display = "block";
 }
@@ -203,7 +224,7 @@ document.getElementById("new-etf-form").addEventListener("submit",
             id: null,
             name: input.get("new-etf-name"),
             ticker: input.get("new-etf-ticker"),
-            expenseRatio: input.get("new-etf-expense-ratio"),
+            expenseRatio: input.get("new-etf-expense-ratio") / 100,
             assetClass: input.get("new-etf-asset-class"),
             netAssetValue: input.get("new-etf-nav"),
             assetsUnderManagement: input.get("new-etf-aum"),
@@ -236,39 +257,87 @@ document.getElementById("new-etf-form").addEventListener("submit",
 
     });
 
-// Deletion submission event listener
-document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo) => {
-
-    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
-    eventInfo.preventDefault();
-
-    // sending DELETE request
-    fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
-        .then((httpResponse) => {
-
-            if (httpResponse.status === 204) {
-                // remove the movie from the table
-                removeETFFromTable(selectedETF.id);
-            }
-        })
-        .catch((error) => {
-            // show an error message to the user, with a toast or alert
-            // BE VERY CAREFUL ABOUT SHOWING ERROR MESSAGES TO USERS
-            console.error("ERROR OCCURED: " + error);
-        })
-        .finally(() => {
-            // finally runs every time, regardless of if an error was thrown or not
-            resetForms();
-        })
-});
-
-// Deletion submission event function
-const activateDeleteETF = (etfID) => {
-    let popup = document.getElementById("delete-popup");
+// Update activation function
+const activateUpdateETF = (etfID) => {
+    let popup = document.getElementById("update-popup");
     popup.style.display = "block";
 
 
     // finding the move that was selected
+    for (let etf of allETFs) {
+        if (etf.id === etfID) {
+            selectedETF = etf;
+            break;
+        }
+    }
+
+    document.getElementById("update-etf-name").value = selectedETF.name;
+    document.getElementById("update-etf-ticker").value = selectedETF.ticker;
+    document.getElementById("update-etf-expense-ratio").value = selectedETF.expenseRatio;
+    document.getElementById("update-etf-asset-class").value = selectedETF.assetClass;
+    document.getElementById("update-etf-nav").value = selectedETF.netAssetValue;
+    document.getElementById("update-etf-aum").value = selectedETF.assetsUnderManagement;
+    document.getElementById("update-etf-holdings").value = selectedETF.numberOfHoldings;
+    document.getElementById("update-etf-date").value = selectedETF.inceptionDate;
+}
+
+
+// Update submission event listener
+document.getElementById("update-etf-form").addEventListener("submit",
+    (eventinfo) => {
+        eventinfo.preventDefault();
+
+        let input = new FormData(document.getElementById("update-etf-form"));
+
+        const updatedEtf = {
+            id: selectedETF.id, // Note the ID is set from the existing data.
+            name: input.get("update-etf-name"),
+            ticker: input.get("update-etf-ticker"),
+            expenseRatio: input.get("update-etf-expense-ratio") / 100,
+            assetClass: input.get("update-etf-asset-class"),
+            netAssetValue: input.get("update-etf-nav"),
+            assetsUnderManagement: input.get("update-etf-aum"),
+            numberOfHoldings: input.get("update-etf-holdings"),
+            inceptionDate: input.get("update-etf-date")
+        };
+
+        fetch(`${BACKEND_URL}/${selectedETF.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedEtf)
+        })
+            .then((httpresponse) => {
+                if (httpresponse.status === 204) {
+                    editETFInTable(updatedEtf);
+                }
+            })
+            .catch((error) => {
+                console.error("Oh noes!!!: " + error);
+            })
+            .finally(() => {
+                resetForms();
+                selectedETF = null;
+            }
+            );
+
+
+    });
+
+// Update close event listener
+document.getElementById("update-popup-close").addEventListener("click", (eventInfo) => {
+    eventInfo.preventDefault();
+
+    selectedETF = null;
+    resetForms();
+});
+
+// Deletion actiation event function
+const activateDeleteETF = (etfID) => {
+    let popup = document.getElementById("delete-popup");
+    popup.style.display = "block";
+
     for (let etf of allETFs) {
         if (etf.id === etfID) {
             selectedETF = etf;
@@ -290,34 +359,26 @@ const activateDeleteETF = (etfID) => {
 
 // Deletion submission event listener
 document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo) => {
-
-    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
     eventInfo.preventDefault();
 
-    // sending DELETE request
     fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
         .then((httpResponse) => {
 
             if (httpResponse.status === 204) {
-                // remove the movie from the table
                 removeETFFromTable(selectedETF.id);
             }
         })
         .catch((error) => {
-            // show an error message to the user, with a toast or alert
-            // BE VERY CAREFUL ABOUT SHOWING ERROR MESSAGES TO USERS
             console.error("ERROR OCCURED: " + error);
         })
         .finally(() => {
-            // finally runs every time, regardless of if an error was thrown or not
             resetForms();
+            selectedETF = null;
         })
 });
 
 // Deletion close event listener
 document.getElementById("delete-popup-close").addEventListener("click", (eventInfo) => {
-
-    // prevents any default actions from occuring - tells the DOM that this event is explicitly handled
     eventInfo.preventDefault();
 
     selectedETF = null;
@@ -328,10 +389,7 @@ document.getElementById("delete-popup-close").addEventListener("click", (eventIn
 function resetForms() {
     document.getElementById("new-popup").style.display = "none";
     document.getElementById("delete-popup").style.display = "none";
-    // document.getElementById("update-popup").style.display = none;
-}
-
-function editETF() {
+    document.getElementById("update-popup").style.display = "none";
 }
 
 function clearETFsTable() {
