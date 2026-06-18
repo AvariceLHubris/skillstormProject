@@ -292,6 +292,7 @@ document.getElementById("update-etf-form").addEventListener("submit",
         const updatedEtf = {
             id: selectedETF.id, // Note the ID is set from the existing data.
             name: input.get("update-etf-name"),
+            ticker: input.get("update-etf-ticker").toUpperCase(),
             ticker: input.get("update-etf-ticker"),
             expenseRatio: input.get("update-etf-expense-ratio") / 100,
             assetClass: input.get("update-etf-asset-class"),
