@@ -176,7 +176,8 @@ select option {
     width: clamp(650px, 50%, 1200px);
 }
 
-.delete-form-grid {
+.delete-form-grid,
+.new-form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: min-content;
@@ -208,6 +209,10 @@ label {
 
 }
 
+.ticker {
+    text-transform: uppercase;
+}
+
 
 /* Media Queries */
 @media (width <=850px) {
@@ -216,7 +221,8 @@ label {
         width: 0px;
     }
 
-    .delete-form-grid {
+    .delete-form-grid,
+    .new-form-grid {
         grid-template-columns: 1fr;
         grid-auto-rows: 2rem;
         gap: 0.8rem;

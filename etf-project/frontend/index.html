@@ -15,47 +15,61 @@
     <div id="new-popup"
         class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950 dark:text-blue-slate-300 input-popup">
         <form id="new-etf-form" action="#" class="dialogue">
-            <h3 class="font-bold text-3xl dark:bg-shadow-grey-100 p-3 rounded-md">Confirm ETF Deletion</h3>
+            <h3 class="font-bold text-3xl dark:bg-shadow-grey-100 dark:text-ash-grey-500 p-3 rounded-md">Create ETF</h3>
             <div class="new-form-grid">
                 <div class="form-label-container">
                     <label for="new-etf-name">ETF Name</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
-                        id="new-etf-name" name="new-etf-name">
+                    <input required type="text" minlength="2" maxlength="25"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="new-etf-name"
+                        name="new-etf-name">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-ticker">Ticker</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                    <input required type="text" minlength="1" maxlength="6" autocapitalize="characters"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 ticker"
                         id="new-etf-ticker" name="new-etf-ticker">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-expense-ratio">Expense Ratio</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                    <input required type="number" min=0 max=1 step="0.01"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
                         id="new-etf-expense-ratio" name="new-etf-expense-ratio">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-asset-class">Asset Class</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                    <select class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 text-center"
                         id="new-etf-asset-class" name="new-etf-asset-class">
+                        <option value="EQUITY">Equity</option>
+                        <option value="FIXED_INCOME">Fixed Income</option>
+                        <option value="COMMODITY">Commodity</option>
+                        <option value="REAL_ESTATE">Real Estate</option>
+                        <option value="MULTI_ASSET">Multi-Asset</option>
+                    </select>
+
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-nav">NAV</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
-                        id="new-etf-nav" name="new-etf-nav">
+                    <input required type="number" min="1" step="50"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="new-etf-nav"
+                        name="new-etf-nav">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-aum">AUM</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
-                        id="new-etf-aum" name="new-etf-aum">
+                    <input required type="number" min="1" step="1000000000"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100" id="new-etf-aum"
+                        name="new-etf-aum">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-holdings">Holdings</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                    <input required type="number" min="1" step="1"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
                         id="new-etf-holdings" name="new-etf-holdings">
                 </div>
                 <div class="form-label-container">
                     <label for="new-etf-date">Date</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
-                        id="new-etf-date" name="new-etf-date">
+                    <input required type="date"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 text-center" id="new-etf-date"
+                        name="new-etf-date">
                 </div>
 
             </div>
@@ -71,7 +85,7 @@
     <div id="delete-popup"
         class="bg-shadow-grey-100 text-blue-slate-700 dark:bg-shadow-grey-950 dark:text-blue-slate-300 input-popup">
         <form id="delete-etf-form" action="#" class="dialogue">
-            <h3 class="font-bold text-3xl dark:bg-shadow-grey-100 p-3 rounded-md">Confirm ETF Deletion</h3>
+            <h3 class="font-bold text-3xl dark:bg-shadow-grey-100 dark:text-red-800 p-3 rounded-md">Confirm ETF Deletion</h3>
             <div class="delete-form-grid">
                 <div class="form-label-container">
                     <label for="delete-etf-name">ETF Name</label>
@@ -80,7 +94,8 @@
                 </div>
                 <div class="form-label-container">
                     <label for="delete-etf-ticker">Ticker</label>
-                    <input type="text" class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100"
+                    <input type="text"
+                        class="dark:bg-shadow-grey-600 bg-shadow-grey-100 dark:text-shadow-grey-100 ticker"
                         id="delete-etf-ticker" name="delete-etf-ticker" disabled>
                 </div>
                 <div class="form-label-container">
