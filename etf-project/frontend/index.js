@@ -210,8 +210,8 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
             // Clear previous content.
             clearETFsTable()
 
-            if (Array.isArray(data)) {
-                data.forEach(etf => addETFToTable(etf));
+            if (Array.isArray(data.content)) {
+                data.content.forEach(etf => addETFToTable(etf));
             }
             else {
                 addETFToTable(data);
