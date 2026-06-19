@@ -8,7 +8,6 @@ function showMessage(message, type = "success") {
     const messageElement = document.createElement("div");
 
     if (type == "error") {
-
         messageElement.style.backgroundColor = "var(--color-red-950)"
     } else {
         messageElement.style.backgroundColor = "var(--color-shadow-grey-800)"
@@ -148,15 +147,12 @@ function fetchAndAddETFs() {
     let xhr = new XMLHttpRequest();
 
     xhr.onreadystatechange = () => {
-        // 4 -> Request completed.
         if (xhr.readyState === 4) {
             if (xhr.status !== 200) {
-                showMessage("Failed to load ETFs. Is the server running?", "error");
+                showMessage("Failed to load ETFs.\nTry again.", "error");
                 return;
             }
             let etfs = JSON.parse(xhr.responseText);
-
-            console.log(etfs);
 
             etfs.forEach(etf => addETFToTable(etf));
         }
@@ -220,8 +216,7 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
             }
         })
         .catch(error => {
-            console.error(`Error on search (mode: '${searchMode}'):  ${error}`);
-            showMessage("Search failed. Please try again.", "error");
+            showMessage(`Search failed: ${error}`, "error");
         })
 
 });
@@ -269,16 +264,26 @@ document.getElementById("new-etf-form").addEventListener("submit",
             body: JSON.stringify(newEtf)
         })
             .then((httpresponse) => {
-                if (httpresponse.status === 201) { return httpresponse.json(); }
-                throw new Error(`Unexpected status: ${httpresponse.status}`);
+                switch (httpresponse.status) {
+                    case 204:
+                        return httpresponse.json();
+
+                    case 400:
+                        throw new Error(httpresponse.json().errors);
+
+                    case 409:
+                        throw new Error("Duplicate ETF.");
+
+                    default:
+                        throw new Error(`Unexpected status: ${httpresponse.status}`);
+                }
             })
             .then((httpresponse) => {
                 const etfData = httpresponse;
                 addETFToTable(etfData, false);
                 showMessage(`"${etfData.name}" was added successfully.`);
             }).catch((error) => {
-                console.error("Oh noes!!!: " + error);
-                showMessage("Failed to create ETF. Please try again.", "error");
+                showMessage(`Failed to create ETF:\n${error}`, "error");
             })
             .finally(() => {
                 resetForms();
@@ -340,16 +345,21 @@ document.getElementById("update-etf-form").addEventListener("submit",
             body: JSON.stringify(updatedEtf)
         })
             .then((httpresponse) => {
-                if (httpresponse.status === 204) {
-                    editETFInTable(updatedEtf);
-                    showMessage(`"${updatedEtf.name}" was updated successfully.`);
-                } else {
-                    throw new Error(`Unexpected status: ${httpresponse.status}`);
+                switch (httpresponse.status) {
+                    case 204:
+                        editETFInTable(updatedEtf);
+                        showMessage(`"${updatedEtf.name}" was updated successfully.`);
+                        break;
+
+                    case 409:
+                        throw new Error("Duplicate EFT.");
+
+                    default:
+                        throw new Error(`Unexpected status: ${httpresponse.status}`);
                 }
             })
             .catch((error) => {
-                console.error("Oh noes!!!: " + error);
-                showMessage("Failed to update ETF. Please try again.", "error");
+                showMessage(`Failed to create ETF:\n${error}`, "error");
             })
             .finally(() => {
                 resetForms();
@@ -397,17 +407,21 @@ document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo
     eventInfo.preventDefault();
 
     fetch(BACKEND_URL + `/${selectedETF.id}`, { method: "DELETE" })
-        .then((httpResponse) => {
-            if (httpResponse.status === 204) {
-                showMessage(`"${selectedETF.name}" was deleted.`);
-                removeETFFromTable(selectedETF.id);
-            } else {
-                throw new Error(`Unexpected status: ${httpResponse.status}`);
+        .then((httpresponse) => {
+
+            switch (httpresponse.status) {
+                case 204:
+                    showMessage(`"${selectedETF.name}" was deleted.`);
+                    removeETFFromTable(selectedETF.id);
+                    break;
+                case 404:
+                    throw new Error("ETF not found.");
+                default:
+                    throw new Error(`Unexpected status: ${httpresponse.status}`);
             }
         })
         .catch((error) => {
-            console.error("ERROR OCCURED: " + error);
-            showMessage("Failed to delete ETF. Please try again.", "error");
+            showMessage(`Failed to delete ETF:\n${error}`, "error");
         })
         .finally(() => {
             resetForms();
