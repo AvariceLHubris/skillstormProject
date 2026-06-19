@@ -278,7 +278,7 @@ document.getElementById("new-etf-form").addEventListener("submit",
         })
             .then((httpresponse) => {
                 switch (httpresponse.status) {
-                    case 204:
+                    case 201:
                         return httpresponse.json();
 
                     case 400:
