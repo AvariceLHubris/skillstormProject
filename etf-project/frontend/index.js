@@ -2,6 +2,7 @@ const BACKEND_URL = new URL("http://localhost:8080/etfs")
 const allETFs = [];
 let selectedETF;
 let currentPage = 0;
+let currentAssetClass = "";
 
 // Message popup on success & failure.
 function showMessage(message, type = "success") {
@@ -147,6 +148,9 @@ function fetchAndAddETFs() {
     const url = new URL(BACKEND_URL);
     url.searchParams.set("page", currentPage);
     url.searchParams.set("size", 20);
+    if (currentAssetClass) {
+        url.searchParams.set("assetClass", currentAssetClass);
+    }
 
     fetch(url)
         .then(response => {
@@ -231,6 +235,13 @@ document.getElementById("page-prev").addEventListener("click", () => {
 
 document.getElementById("page-next").addEventListener("click", () => {
     currentPage += 1;
+    fetchAndAddETFs();
+});
+
+// Asset class filter
+document.getElementById("asset-class-filter").addEventListener("change", (eventInfo) => {
+    currentAssetClass = eventInfo.target.value;
+    currentPage = 0;
     fetchAndAddETFs();
 });
 
