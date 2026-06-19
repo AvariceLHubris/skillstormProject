@@ -1,6 +1,7 @@
 const BACKEND_URL = new URL("http://localhost:8080/etfs")
 const allETFs = [];
 let selectedETF;
+let currentPage = 0;
 
 // Message popup on success & failure.
 function showMessage(message, type = "success") {
@@ -143,24 +144,25 @@ const editETFInTable = (updatedEtf) => {
 
 // Interaction functions for table
 function fetchAndAddETFs() {
+    const url = new URL(BACKEND_URL);
+    url.searchParams.set("page", currentPage);
+    url.searchParams.set("size", 20);
 
-    let xhr = new XMLHttpRequest();
+    fetch(url)
+        .then(response => {
+            if (!response.ok) throw new Error("Failed");
+            return response.json();
+        })
+        .then(page => {
+            clearETFsTable();
+            page.content.forEach(etf => addETFToTable(etf));
 
-    xhr.onreadystatechange = () => {
-        if (xhr.readyState === 4) {
-            if (xhr.status !== 200) {
-                showMessage("Failed to load ETFs.\nTry again.", "error");
-                return;
-            }
-            let etfs = JSON.parse(xhr.responseText);
-
-            etfs.forEach(etf => addETFToTable(etf));
-        }
-    };
-
-    xhr.open("GET", BACKEND_URL);
-    xhr.send();
-
+            document.getElementById("page-current").innerText = page.number + 1;
+            document.getElementById("page-total").innerText = page.totalPages;
+            document.getElementById("page-prev").disabled = page.first;
+            document.getElementById("page-next").disabled = page.last;
+        })
+        .catch((error) => showMessage(`Failed to load ETFs:${error}`, "error"));
 }
 
 // Search bar event listener
@@ -219,6 +221,17 @@ document.getElementById("etf-search-bar").addEventListener("input", (input) => {
             showMessage(`Search failed: ${error}`, "error");
         })
 
+});
+
+// Simple refreshes and re-rendering for pagination
+document.getElementById("page-prev").addEventListener("click", () => {
+    currentPage -= 1;
+    fetchAndAddETFs();
+});
+
+document.getElementById("page-next").addEventListener("click", () => {
+    currentPage += 1;
+    fetchAndAddETFs();
 });
 
 // Addtion activation function
