@@ -37,6 +37,7 @@ function nFormatter(num, digits) {
         { value: 1e3, symbol: "K" },
         { value: 1e6, symbol: "Mil." },
         { value: 1e9, symbol: "Bil." },
+        { value: 1e12, symbol: "Tril." },
     ];
     const regexp = /\.0+$|(?<=\.[0-9]*[1-9])0+$/;
     const item = lookup.findLast(item => num >= item.value);
