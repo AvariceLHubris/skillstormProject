@@ -283,7 +283,7 @@ document.getElementById("new-etf-form").addEventListener("submit",
                 addETFToTable(etfData, false);
                 showMessage(`"${etfData.name}" was added successfully.`);
             }).catch((error) => {
-                showMessage(`Failed to create ETF:\n${error}`, "error");
+                showMessage(`Failed to create ETF.\n${error}`, "error");
             })
             .finally(() => {
                 resetForms();
@@ -359,7 +359,7 @@ document.getElementById("update-etf-form").addEventListener("submit",
                 }
             })
             .catch((error) => {
-                showMessage(`Failed to create ETF:\n${error}`, "error");
+                showMessage(`Failed to create ETF.\n${error}`, "error");
             })
             .finally(() => {
                 resetForms();
@@ -421,7 +421,7 @@ document.getElementById("delete-etf-form").addEventListener("submit", (eventInfo
             }
         })
         .catch((error) => {
-            showMessage(`Failed to delete ETF:\n${error}`, "error");
+            showMessage(`Failed to delete ETF.\n${error}`, "error");
         })
         .finally(() => {
             resetForms();
